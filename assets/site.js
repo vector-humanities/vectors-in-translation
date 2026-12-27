@@ -73,57 +73,51 @@
       var box = document.querySelector('input[data-show="sent"]');
       if (box && box.checked !== on) { box.checked = on; box.dispatchEvent(new Event('change')); }
     }
-    function shareBox(par) {
-      var old = holder.querySelector('.sharebox'), same = old && old.getAttribute('data-par') === par.id;
-      if (old) emptyBox();
-      if (same) return;
-      document.querySelectorAll('.term.on').forEach(function (t) { t.classList.remove('on'); });
+    function shareData(par) {
       var on = par.querySelector('.en .s.on'), g = on ? on.getAttribute('data-g') : null;
       var pid = par.id, t = texts(par, g), base = location.href.split('#')[0].split('?')[0];
       var url = base + '#' + pid + (on ? ';s=' + on.getAttribute('data-i') + ';q=' + encodeURIComponent(squash(plain(on)).slice(0, 16)) : '');
-      var what = on ? 'sentence in paragraph ' + pid : 'paragraph ' + pid;
-      var note = reading.getAttribute('data-cite') + ', ' + what + '. ' + reading.getAttribute('data-english-name') + ' vector translation, version ' + reading.getAttribute('data-version') + ', preliminary.';
-      var both = 'English: ' + t.en + '\n\n' + reading.getAttribute('data-lang-name') + ': ' + t.tr + '\n\n' + note + '\n' + url;
-      var box = document.createElement('div'); box.className = 'sharebox'; box.setAttribute('data-par', par.id);
-      var p = document.createElement('p'); p.className = 'label'; p.textContent = 'Share this ' + (on ? 'sentence' : 'paragraph') + ' against the English'; box.appendChild(p);
-      var inp = document.createElement('input'); inp.readOnly = true; inp.value = url; inp.setAttribute('aria-label', 'Link'); box.appendChild(inp);
-      var acts = document.createElement('div'); acts.className = 'acts';
-      var said = document.createElement('p'); said.className = 'said'; said.setAttribute('aria-live', 'polite');
-      function copier(label, value, done) {
-        var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
-        b.addEventListener('click', function () {
-          var ok = function () { said.textContent = done; };
-          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(ok, function () { inp.select(); said.textContent = 'Copying is not allowed here. The link is selected.'; });
-          else { inp.select(); said.textContent = 'The link is selected.'; }
-        });
-        acts.appendChild(b);
-      }
-      copier('Copy link', url, 'Link copied.');
-      copier('Copy both texts', both, 'English, ' + reading.getAttribute('data-lang-name') + ', citation and link copied.');
-      var mail = document.createElement('a'); mail.textContent = 'Email';
-      mail.href = 'mailto:?subject=' + encodeURIComponent('Vector Theory, ' + what + ', ' + reading.getAttribute('data-lang-name')) + '&body=' + encodeURIComponent(both);
-      acts.appendChild(mail);
-      box.appendChild(acts);
-      if (!on) { var hint = document.createElement('p'); hint.className = 'said'; hint.textContent = 'To share one sentence, turn on Match sentences, select the sentence, then choose Share.'; box.appendChild(hint); }
-      box.appendChild(said);
-      place(box);
+      var what = (on ? 'Sentence in paragraph ' : 'Paragraph ') + pid;
+      var note = reading.getAttribute('data-cite') + ', ' + what.charAt(0).toLowerCase() + what.slice(1) + '. ' + reading.getAttribute('data-english-name') + ' vector translation, version ' + reading.getAttribute('data-version') + ', preliminary.';
+      return { url: url, what: what, title: 'Vector Theory, ' + what.charAt(0).toLowerCase() + what.slice(1) + ', ' + reading.getAttribute('data-lang-name'),
+               both: 'English: ' + t.en + '\n\n' + reading.getAttribute('data-lang-name') + ': ' + t.tr + '\n\n' + note + '\n' + url };
     }
-    reading.addEventListener('click', function (e) {
-      var b = e.target.closest('button.share');
-      if (b) { b.closest('details').open = false; shareBox(b.closest('.par')); return; }
-      var c = e.target.closest('button[data-copy]');
-      if (c) {
-        var link = location.href.split('#')[0].split('?')[0] + '#' + c.getAttribute('data-copy');
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function () { c.textContent = 'Link copied'; setTimeout(function () { c.textContent = 'Copy link'; }, 1600); });
+    // the share items, the same in the bar and in a paragraph's menu
+    function shareItems(into, par) {
+      var d = shareData(par);
+      into.textContent = '';
+      function item(label, act) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+        b.addEventListener('click', function () { act(b, label); });
+        into.appendChild(b);
       }
+      function copy(value) {
+        return function (b, label) {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) { b.textContent = 'Copying is not allowed here'; return; }
+          navigator.clipboard.writeText(value).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1600); },
+                                                    function () { b.textContent = 'Copying is not allowed here'; });
+        };
+      }
+      item('Copy link', copy(d.url));
+      item('Copy both texts', copy(d.both));
+      var mail = document.createElement('a'); mail.textContent = 'Email';
+      mail.href = 'mailto:?subject=' + encodeURIComponent(d.title) + '&body=' + encodeURIComponent(d.both);
+      into.appendChild(mail);
+      if (navigator.share) item('Messages and other apps', function () { navigator.share({ title: d.title, text: d.both }).catch(function () {}); });
+      return d;
+    }
+    document.querySelectorAll('details.num').forEach(function (d) {
+      d.addEventListener('toggle', function () { if (d.open) shareItems(d.querySelector('.share-items'), d.closest('.par')); });
     });
     // Share in the bar: the marked sentence if there is one, otherwise the paragraph at the top of the window
-    var barShare = document.querySelector('[data-share-bar]');
-    if (barShare) barShare.addEventListener('click', function () {
+    var barShare = document.querySelector('details.sharemenu');
+    if (barShare) barShare.addEventListener('toggle', function () {
+      if (!barShare.open) return;
       var on = document.querySelector('.s.on'), par = on && on.closest('.par');
       if (!par) par = Array.prototype.slice.call(reading.querySelectorAll('.par[id]:not(.head)')).filter(function (x) { return x.getBoundingClientRect().bottom > 90; })[0];
-      if (par) shareBox(par);
+      if (par) barShare.querySelector('.what').textContent = shareItems(barShare.querySelector('.share-items'), par).what;
     });
+
     function openLink() {
       var m = decodeURIComponent(location.hash.slice(1)).match(/^([^;]+);s=(\d+);q=(.*)$/);
       if (!m) return;
