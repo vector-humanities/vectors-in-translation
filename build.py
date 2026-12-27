@@ -50,9 +50,13 @@ ARTICLES = {
         'texts': [
             {'lang': 'de', 'name': 'Deutsch', 'english_name': 'German', 'folder': 'berry-synthetic-media/de', 'glossary': 'glossary.csv'},
             {'lang': 'es', 'name': 'Español', 'english_name': 'Spanish', 'folder': 'berry-synthetic-media/es', 'glossary': 'glossary.csv'},
+            {'lang': 'pt-BR', 'name': 'Português (Brasil)', 'english_name': 'Brazilian Portuguese', 'folder': 'berry-synthetic-media/pt',
+             'glossary': 'glossary-br.csv', 'tr_dir': 'text/translation-br', 'lit_dir': 'text/literal-br', 'pdf': '*-BR-*(Current).pdf'},
+            {'lang': 'pt-PT', 'name': 'Português (Portugal)', 'english_name': 'European Portuguese', 'folder': 'berry-synthetic-media/pt',
+             'glossary': 'glossary-pt.csv', 'tr_dir': 'text/translation-pt', 'lit_dir': 'text/literal-pt', 'pdf': '*-PT-*(Current).pdf'},
         ],
         'terms_only': [],
-        'coming': 'Norwegian, Icelandic, French, Portuguese (Brazilian and European) and Turkish are in preparation.',
+        'coming': 'Norwegian, Icelandic, French and Turkish are in preparation.',
     },
 }
 

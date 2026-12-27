@@ -308,7 +308,7 @@ def reading(slug_, art, t, d, queries, terms_index):
     picks += ''.join(f'<a class="soon" href="../concepts.html" lang="{x["lang"]}">{esc(x["name"])}, concepts only</a>' for x in art['terms_only'])
     bar = f"""<div class="readbar"><div class="readbar-in">
     <details class="pick pop"><summary lang="{lang}" title="Language">{esc(t['name'])}</summary><div class="pick-list">{picks}</div></details>
-    <p class="state">Preliminary, version {t['version']}, {t['date']}. Not yet read by {'an' if t['english_name'][0] in 'AEIOU' else 'a'} {t['english_name']} speaker. <a href="corrections.html">Corrections</a></p>
+    <p class="state">Preliminary, version {t['version']}, {t['date']}. Not yet read by {'an' if t['english_name'][0] in 'AEIOU' and not t['english_name'].startswith('Eu') else 'a'} {t['english_name']} speaker. <a href="corrections.html">Corrections</a></p>
     <div class="seg" role="group" aria-label="Show">
       <label><input type="checkbox" data-show="en" checked><span>English</span></label>
       <label><input type="checkbox" data-show="terms" checked><span>Concepts</span></label>
