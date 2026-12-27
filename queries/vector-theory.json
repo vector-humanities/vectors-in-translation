@@ -1,0 +1,15 @@
+[
+ {"n": 1, "at": "0.4", "phrase": "perhaps since the digital turn itself", "query": "The sentence reads “a significant transformation in computational epistemology, perhaps since the digital turn itself”.", "answer": "Perhaps the most significant since the digital turn.", "differs": false},
+ {"n": 2, "at": "3.7", "phrase": "counts as countable", "query": "“what knowledge counts as countable”.", "answer": "Counts as important.", "differs": false},
+ {"n": 3, "at": "2.14", "phrase": "It means their dissolution", "query": "Whose dissolution.", "answer": "Of the originals.", "differs": false},
+ {"n": 4, "at": "2.17", "phrase": "assuming it is an extra-capitalist form", "query": "What “it” refers to.", "answer": "Smooth space.", "differs": false},
+ {"n": 5, "at": "4.2", "phrase": "accumulated weight of the data", "query": "Whether “weight” means model weights.", "answer": "A turn of phrase, meaning importance. Not model weights.", "differs": false},
+ {"n": 6, "at": "4.1", "phrase": "definition is contingent on alignment", "query": "Which sense of “alignment”.", "answer": "Alignment as in AI alignment research.", "differs": false},
+ {"n": 7, "at": "N12", "phrase": "becomes something objective and independent", "query": "Note 12 credits these words to Poster.", "answer": "The words are Lukács's own, from the English translation of History and Class Consciousness, which has “him” where the article has “them”. A translator's note says so.", "differs": false},
+ {"n": 8, "at": "3.2", "phrase": "they", "context": "Indeed, they create", "query": "Who “they” are.", "answer": "The corporations.", "differs": false},
+ {"n": 9, "at": "2.12", "phrase": "its interaction", "context": "emerges only from its interaction with the field", "query": "Whose interaction.", "answer": "The output's.", "differs": false},
+ {"n": 10, "at": "2.12", "phrase": "normalised", "context": "a normalised manifold, such as INT8 or INT4", "query": "Whether “normalised” is the word meant.", "answer": "Quantised.", "differs": true},
+ {"n": 11, "at": "2.3", "phrase": "power", "context": "where the power of vector computation resides", "query": "Which sense of “power”.", "answer": "Political power, German Macht. The power of digital capture and of generative AI in section 1 is strength, German Stärke.", "differs": false},
+ {"n": 12, "at": "2.2", "phrase": "a flow whose “trajectory”", "query": "Whose trajectory.", "answer": "The particle's. The published English gives it to the flow.", "differs": true},
+ {"n": 13, "at": "3.7", "phrase": "rather than through censorship", "query": "“The exclusion also operates systematically rather than through censorship”.", "answer": "As well as through censorship.", "differs": true}
+]

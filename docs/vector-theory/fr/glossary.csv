@@ -1,0 +1,79 @@
+source,reading,target,competitors,scope,decided,notes,match
+AI,,IA,,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",word
+computation,,la computation,calcul;informatique,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",part
+computational,,computationnel,informatique;calculatoire,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+computable,,computable,calculable,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+"calculable, calculate",,"calculable, calculer",computable,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+compute (resource),,puissance de calcul,compute,whole text,2026-12-26,chosen in drafting,prefix
+computing (practice),,l'informatique,computation,whole text,2026-12-26,chosen in drafting,prefix
+vector theory,,théorie vectorielle,théorie des vecteurs,whole text,2026-12-26,chosen in drafting,prefix
+"vector turn, vectorial turn",,tournant vectoriel (*vector turn*),virage vectoriel,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+vector computation,,computation vectorielle,calcul vectoriel,whole text,2026-12-26,chosen in drafting,prefix
+vector space,,espace vectoriel,espace des vecteurs,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+vector field,,champ vectoriel,champ de vecteurs,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+vector flow,,flux vectoriel,flot;courant,whole text,2026-12-26,chosen in drafting,prefix
+vector medium,,médium vectoriel,support vectoriel,whole text,2026-12-26,chosen in drafting,prefix
+vector capitalism,,capitalisme vectoriel,,whole text,2026-12-26,chosen in drafting,prefix
+Vectorocene,,Vectorocène (*Vectorocene*),,whole text,2026-12-26,chosen in drafting,word
+manifold,,variété (*manifold*),multiplicité;manifold,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+sub-manifold,,sous-variété,,whole text,2026-12-26,chosen in drafting,prefix
+latent space,,espace latent,,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+latent continuum,,continuum latent,,whole text,2026-12-26,chosen in drafting,prefix
+embedding,,plongement (*embedding*),incorporation;embedding,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+embedding space,,espace de plongement,espace d'embedding,whole text,2026-12-26,chosen in drafting,prefix
+token,,"token, glossed once ""token (*jeton*)""",jeton,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+tokenisation horizon,,horizon de tokenisation,horizon de segmentation,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+prompt,,prompt; verb prompter,instruction;invite;requête,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+query,,requête,prompt,whole text,2026-12-26,chosen in drafting,prefix
+weights,,poids,pondérations,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",word
+weight structure,,structure de poids,structure pondérée,whole text,2026-12-26,chosen in drafting,prefix
+open-weight,,à poids ouverts,open source,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+"sub-symbolic, subsymbolic",,subsymbolique,sous-symbolique,whole text,2026-12-26,chosen in drafting,prefix
+meaning,,sens (what a word means: sens or signification),"direction, orientation for vectors",whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",word
+"position, location",,"position, emplacement",sens,whole text,2026-12-26,chosen in drafting,word
+"direction, orientation (of vectors)",,"direction, orientation",sens,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",word
+inscription,,inscription,,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+distribution,,distribution (both senses),répartition;diffusion,whole text,2026-12-26,chosen in drafting,prefix
+diffusionisation,,diffusionnisation (*diffusionisation*),diffusion,whole text,2026-12-26,chosen in drafting,prefix
+"smooth, striated",,"lisse, strié",fluide,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+smoothing,,lissage,aplanissement,whole text,2026-12-26,chosen in drafting,prefix
+flattening,,aplatissement,lissage,whole text,2026-12-26,chosen in drafting,prefix
+frictionless,,sans friction,fluide,whole text,2026-12-26,chosen in drafting,prefix
+"dead friction, living friction",,"friction morte, friction vivante",,whole text,2026-12-26,chosen in drafting,prefix
+enclosure,,enclosure (feminine),clôture;enfermement,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+capture,,capture,captation,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+"formal, real, vector subsumption",,"subsomption formelle, réelle, vectorielle",soumission;subordination,whole text,2026-12-26,chosen in drafting,prefix
+"labour process, valorisation process",,"procès de travail, procès de valorisation",processus de travail,whole text,2026-12-26,chosen in drafting,prefix
+vectoral power,,pouvoir vectoriel (*vectoral*),,whole text,2026-12-26,chosen in drafting,prefix
+"vectoralist class, vectoralists",,"classe vectorialiste, vectorialistes",classe vectorielle,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+power (political),,pouvoir,puissance,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",word
+"power (computing, capacity, force)",,puissance,pouvoir,whole text,2026-12-26,chosen in drafting,word
+alignment,,alignement (*AI alignment*),,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+large language model,,grand modèle de langage (LLM),grand modèle de langue,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+training data,,données d'entraînement,données d'apprentissage,whole text,2026-12-26,chosen in drafting,prefix
+flow (author's concept),,flux,flot;courant;débit,whole text,2026-12-26,chosen in drafting,word
+electric current,,courant électrique,flux,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",word
+renormalisation flow,,flot de renormalisation,flux,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+trajectory,,trajectoire,parcours,whole text,2026-12-26,chosen in drafting,prefix
+path,,chemin,voie;trajectoire,whole text,2026-12-26,chosen in drafting,prefix
+"traverse, traversal",,"traverser, traversée",parcourir,whole text,2026-12-26,chosen in drafting,prefix
+shift from X to Y,,passage de X à Y,virage;tournant,whole text,2026-12-26,chosen in drafting,prefix
+output (of a model),,sortie,résultat,whole text,2026-12-26,chosen in drafting,prefix
+opacity,,opacité,,whole text,2026-12-26,chosen in drafting,prefix
+semblance,,apparence,semblant,whole text,2026-12-26,chosen in drafting,prefix
+cognitive anaesthesia,,anesthésie cognitive,,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+anaesthetics (Buck-Morss),,anesthésique (l'),,whole text,2026-12-26,chosen in drafting,prefix
+cognitive nonconscious,,non-conscient cognitif,inconscient cognitif,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+"asignifying, signifying semiotics",,"sémiotiques a-signifiantes, signifiantes",asémantique,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+grammatisation,,grammatisation,grammaticalisation,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+proletarianisation,,prolétarisation,,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+know-how,,savoir-faire,,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+reification,,réification,chosification,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+tacit dimension,,dimension tacite,,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+ghost work,,travail fantôme (*ghost work*),travail de l'ombre,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+mechanistic interpretability,,interprétabilité mécaniste,mécanistique,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+slot machine cognition,,cognition de la machine à sous (*slot machine cognition*),,whole text,2026-12-26,chosen in drafting,prefix
+printing press cognition,,cognition de la presse à imprimer (*printing press cognition*),,whole text,2026-12-26,chosen in drafting,prefix
+epistemic decay,,déclin épistémique (*epistemic decay*),,whole text,2026-12-26,chosen in drafting,prefix
+"dat, cog",,"chienchat, chachien (translator's note)",chiat,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
+vector translation,,traduction vectorielle (*vector translation*),,whole text,2026-12-26,"recommended terms accepted by you, 2026-12-26",prefix
