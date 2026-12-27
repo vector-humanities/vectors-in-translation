@@ -101,11 +101,32 @@ def mark_svg():
 THEME_HEAD = """<script>(function(){var s=null;try{s=localStorage.getItem('vh-theme');}catch(e){}if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);})();</script>"""
 
 
+def stamp():
+    """A short hash of the page styles and script, so that a browser does not keep an old copy."""
+    import hashlib
+    return hashlib.sha1(b''.join((HERE / 'assets' / f).read_bytes() for f in ('page.css', 'site.js'))).hexdigest()[:8]
+
+
+DOWNLOADS = []  # (article title, language name, language code, path from the site root), filled as the PDFs are copied
+
+
+def downloads_menu(root):
+    if not DOWNLOADS:
+        return ''
+    out, last = '', None
+    for art, name, lang, path in DOWNLOADS:
+        if art != last:
+            out += f'<p>{esc(art)}</p>'
+            last = art
+        out += f'<a href="{root}{quote(path)}" lang="{lang}" download>{esc(name)}, PDF</a>'
+    return f'<details class="dl"><summary>Download</summary><div class="dl-list">{out}</div></details>'
+
+
 def page(path, title, hero, main, root, desc='', small=False):
     """root: relative path from this page to the site root, ending in / or empty."""
     nav = f"""<nav class="nav-boxes" aria-label="Contents">
       <div class="box"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a></div>
-      <div class="box"><a href="{root}vector-theory/terms.html">Terms</a><a href="{root}vector-theory/queries.html">Queries</a><a href="{METHOD}">Method</a><button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button></div>
+      <div class="box"><a href="{root}vector-theory/terms.html">Terms</a><a href="{root}vector-theory/queries.html">Queries</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button></div>
     </nav>"""
     doc = f"""<!doctype html>
 <html lang="en">
@@ -119,7 +140,7 @@ def page(path, title, hero, main, root, desc='', small=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{STYLE}">
-<link rel="stylesheet" href="{root}assets/page.css">
+<link rel="stylesheet" href="{root}assets/page.css?v={stamp()}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -137,7 +158,7 @@ def page(path, title, hero, main, root, desc='', small=False):
   <p>Vectors in Translation. Translations made by vector translation, a <a href="{VH}">Vector Humanities</a> method. Articles by <a href="https://github.com/dmberry">David M. Berry</a>, University of Sussex.</p>
   <p>Texts CC BY 4.0. <a href="{REPO}">Source on GitHub</a></p>
 </footer>
-<script src="{root}assets/site.js"></script>
+<script src="{root}assets/site.js?v={stamp()}"></script>
 </body>
 </html>
 """
@@ -412,6 +433,7 @@ def copy_public(slug_, art, private):
             name = pdfs[0].name.replace(' (Current)', '')
             shutil.copy(pdfs[0], base / name)
             t['pdf_name'] = name
+            DOWNLOADS.append((art['title'], t['name'], t['lang'], f'{slug_}/{t["lang"]}/{name}'))
             m = re.search(r'-v(\d+)-(\d{4})-(\d{2})-(\d{2})', name)
             if m:
                 months = 'January February March April May June July August September October November December'.split()

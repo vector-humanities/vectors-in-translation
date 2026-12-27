@@ -20,6 +20,13 @@
     label();
   }
 
+  // the download list closes on a click elsewhere and on Escape
+  var dl = document.querySelector('details.dl');
+  if (dl) {
+    document.addEventListener('click', function (e) { if (dl.open && !dl.contains(e.target)) dl.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dl.open) { dl.open = false; dl.querySelector('summary').focus(); } });
+  }
+
   // the language switch keeps the paragraph
   document.querySelectorAll('a[data-keep-hash]').forEach(function (a) {
     a.addEventListener('click', function () { if (location.hash) a.href = a.href.split('#')[0] + location.hash; });
