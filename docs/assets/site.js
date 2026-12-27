@@ -186,6 +186,10 @@
       holder.classList.remove('empty');
     }
 
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !holder.classList.contains('empty')) { emptyBox(); document.querySelectorAll('.term.on').forEach(function (t) { t.classList.remove('on'); }); }
+    });
+
     // a term, in every language
     var data = {}, names = {};
     try { data = JSON.parse(document.getElementById('terms-data').textContent); } catch (e) {}

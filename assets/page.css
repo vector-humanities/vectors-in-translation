@@ -295,3 +295,14 @@ ins { text-decoration: none; background: color-mix(in srgb, var(--solid-front) 1
 .btn.ico { padding: 5px 8px; }
 .btn.ico svg { display: block; }
 .readbar .state { display: block; }
+
+/* the concept or share box is a bar at the foot of the window at every width. The text has the full width */
+.layout { grid-template-columns: minmax(0, 1fr); }
+.rail { position: fixed; left: 0; right: 0; bottom: 0; top: auto; padding: 0; z-index: 6; }
+.box { margin: 0; max-height: 46vh; overflow: auto; border-top: 2px solid var(--ink); background: color-mix(in srgb, var(--chip) 30%, var(--bg)); padding: 12px max(32px, calc((100vw - 1200px) / 2 + 32px)) 16px; }
+.box.empty { display: none; }
+.box .close { right: max(24px, calc((100vw - 1200px) / 2 + 24px)); top: 8px; }
+.box .termbox dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.box .termbox .gloss, .box .sharebox input { max-width: 820px; }
+.box .sharebox .acts { flex-direction: row; }
+@media (max-width: 720px) { .box { padding-left: 16px; padding-right: 16px; } .box .close { right: 8px; } .box .termbox dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
