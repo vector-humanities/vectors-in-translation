@@ -281,3 +281,17 @@ ins { text-decoration: none; background: color-mix(in srgb, var(--solid-front) 1
   .band .home span { font-size: 16px; }
   .titleblock h1 { font-size: 34px; }
 }
+
+/* the bar, in order: language and state, what is shown, the text, what to take away, settings */
+.readbar .state { flex: 1 1 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.readbar .seg { margin-left: 0; }
+.bar-type { flex: none; }
+.bar-type button { width: 30px; height: 27px; }
+.bar-type .a-large { font-size: 18px; }
+.readbar .gap { width: 1px; align-self: stretch; background: var(--rule); margin: 2px 0; flex: none; }
+.box { margin-top: 0; }
+@media (max-width: 1100px) { .bar-type, .readbar .gap { display: none; } .readbar .seg { margin-left: auto; } }
+@media (max-width: 900px) { .readbar .seg { margin-left: 0; } }
+.btn.ico { padding: 5px 8px; }
+.btn.ico svg { display: block; }
+.readbar .state { display: block; }
