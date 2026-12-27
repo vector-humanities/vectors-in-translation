@@ -51,6 +51,7 @@ ARTICLES = {
             {'lang': 'nb', 'name': 'Norsk bokmål', 'english_name': 'Norwegian', 'folder': 'berry-synthetic-media/no', 'glossary': 'glossary.csv',
              'lit_note': 'The Norwegian literal version has not had the later corrections of wording.'},
             {'lang': 'is', 'name': 'Íslenska', 'english_name': 'Icelandic', 'folder': 'berry-synthetic-media/is', 'glossary': 'glossary.csv'},
+            {'lang': 'fr', 'name': 'Français', 'english_name': 'French', 'folder': 'berry-synthetic-media/fr', 'glossary': 'glossary.csv'},
             {'lang': 'de', 'name': 'Deutsch', 'english_name': 'German', 'folder': 'berry-synthetic-media/de', 'glossary': 'glossary.csv'},
             {'lang': 'es', 'name': 'Español', 'english_name': 'Spanish', 'folder': 'berry-synthetic-media/es', 'glossary': 'glossary.csv'},
             {'lang': 'pt-BR', 'name': 'Português (Brasil)', 'english_name': 'Brazilian Portuguese', 'folder': 'berry-synthetic-media/pt',
@@ -60,7 +61,6 @@ ARTICLES = {
             {'lang': 'tr', 'name': 'Türkçe', 'english_name': 'Turkish', 'folder': 'berry-synthetic-media/tr', 'glossary': 'glossary.csv'},
         ],
         'terms_only': [],
-        'coming': 'French is in preparation.',
     },
 }
 
