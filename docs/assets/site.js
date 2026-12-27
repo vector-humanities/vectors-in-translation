@@ -216,6 +216,13 @@
         ta.focus();
       }).catch(function () { state.textContent = 'The paragraph could not be fetched. Try again in a moment.'; });
     }
+    // the same from the bar: the marked sentence's paragraph, otherwise the paragraph at the top of the window
+    var barSuggest = document.querySelector('[data-suggest-bar]');
+    if (barSuggest) barSuggest.addEventListener('click', function () {
+      var on = document.querySelector('.s.on'), par = on && on.closest('.par');
+      if (!par) par = Array.prototype.slice.call(reading.querySelectorAll('.par[data-file]')).filter(function (x) { return x.getBoundingClientRect().bottom > 90; })[0];
+      if (par) suggest(par);
+    });
     reading.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-suggest]');
       if (b) { b.closest('details').open = false; suggest(b.closest('.par')); }

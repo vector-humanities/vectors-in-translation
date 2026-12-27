@@ -68,10 +68,31 @@ why = re.search(r'\*\*Why\*\*\s*\n\s*\n(.*?)\n\s*\n\*\*Credit\*\*', body, re.S)
 credit = re.search(r'\*\*Credit\*\*\s*\n\s*\n(.*?)\s*$', body, re.S)
 (out / 'title.txt').write_text(f'Correction: {where} (from #{number})', encoding='utf-8')
 (out / 'commit.txt').write_text(f'Correction from a reader: {where}\n\nFrom issue #{number}.\n', encoding='utf-8')
+
+
+def fragment(a, b, around=8):
+    """The words that change, with a few words either side: the text before and the text suggested."""
+    import difflib
+    wa, wb = a.split(), b.split()
+    ops = [o for o in difflib.SequenceMatcher(None, wa, wb, autojunk=False).get_opcodes() if o[0] != 'equal']
+    i1, i2, j1, j2 = ops[0][1], ops[-1][2], ops[0][3], ops[-1][4]
+    cut = lambda w, x, y: ('… ' if x > around else '') + ' '.join(w[max(0, x - around):y + around]) + (' …' if y + around < len(w) else '')
+    return cut(wa, i1, i2), cut(wb, j1, j2)
+
+
+before, after = fragment(old.strip(), new)
+fence = lambda t: '~~~\n' + t.replace('~~~', '~ ~ ~') + '\n~~~'
+article, language, paragraph = safe(fields.get('article', '')), safe(fields.get('language', '')), safe(fields.get('paragraph', ''))
+page = f'https://vector-humanities.github.io/vectors-in-translation/{article}/{language}/#{paragraph}'
 (out / 'pr.txt').write_text(
     f'A reader suggested this change to {where}, made for version {safe(fields.get("version", ""))}. Closes #{number}.\n\n'
+    f'The paragraph on the site, beside the English: {page}\n\n'
+    f'**Before**\n\n{fence(before)}\n\n'
+    f'**Suggested**\n\n{fence(after)}\n\n'
     f'**Why**\n\n{(why.group(1).strip() if why else "No reason given.")}\n\n'
     f'**Credit**\n\n{(credit.group(1).strip() if credit else "No name given.")}\n\n'
+    f'<details><summary>The whole paragraph, before and suggested</summary>\n\n'
+    f'Before, line {line} of `{path}`:\n\n{fence(old.strip())}\n\nSuggested:\n\n{fence(new)}\n\n</details>\n\n'
     '---\n'
     'Merging records the wording in the public file. The pages of the site are built from the working text, '
     'so the change also has to be applied there as a change list, or the next build restores the old wording. '
