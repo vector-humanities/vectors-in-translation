@@ -25,7 +25,7 @@ Accepted corrections are applied to the working text and appear here with the ne
 
 ## Texts
 
-- "Vector Theory: Epistemology, Political Economy, and Probabilistic Computation", *Philosophy & Technology* 39, article 149, 2026, https://doi.org/10.1007/s13347-026-01162-w. Norwegian Bokmål and French, with the concepts of five more languages.
-- "Synthetic media and computational capitalism", *AI & Society* 40, 2025. In preparation.
+- "Vector Theory: Epistemology, Political Economy, and Probabilistic Computation", *Philosophy & Technology* 39, article 149, 2026, https://doi.org/10.1007/s13347-026-01162-w. Norwegian Bokmål, Icelandic, French, German, Spanish, Brazilian and European Portuguese, and Turkish.
+- "Synthetic media and computational capitalism: towards a critical theory of artificial intelligence", *AI & Society* 40, 2025, pp. 5257–5269, https://doi.org/10.1007/s00146-025-02265-2. Spanish so far.
 
 The articles and their translations are licensed CC BY 4.0.

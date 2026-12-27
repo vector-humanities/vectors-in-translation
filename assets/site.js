@@ -79,7 +79,7 @@
       var url = base + '#' + pid + (on ? ';s=' + on.getAttribute('data-i') + ';q=' + encodeURIComponent(squash(plain(on)).slice(0, 16)) : '');
       var what = (on ? 'Sentence in paragraph ' : 'Paragraph ') + pid;
       var note = reading.getAttribute('data-cite') + ', ' + what.charAt(0).toLowerCase() + what.slice(1) + '. ' + reading.getAttribute('data-english-name') + ' vector translation, version ' + reading.getAttribute('data-version') + ', preliminary.';
-      return { url: url, what: what, title: 'Vector Theory, ' + what.charAt(0).toLowerCase() + what.slice(1) + ', ' + reading.getAttribute('data-lang-name'),
+      return { url: url, what: what, title: (reading.getAttribute('data-title') || '') + ', ' + what.charAt(0).toLowerCase() + what.slice(1) + ', ' + reading.getAttribute('data-lang-name'),
                both: 'English: ' + t.en + '\n\n' + reading.getAttribute('data-lang-name') + ': ' + t.tr + '\n\n' + note + '\n' + url };
     }
     // the share items, the same in the bar and in a paragraph's menu

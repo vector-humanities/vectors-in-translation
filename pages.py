@@ -125,6 +125,7 @@ def stamp():
     return hashlib.sha1(b''.join((HERE / 'assets' / f).read_bytes() for f in ('page.css', 'site.js'))).hexdigest()[:8]
 
 
+CURRENT = 'vector-theory'  # the article whose pages are being written: the Concepts link in the navigation goes to its table
 DOWNLOADS = []  # (article title, language name, language code, path from the site root), filled as the PDFs are copied
 
 
@@ -144,13 +145,13 @@ def page(path, title, hero, main, root, desc='', small=False, nav_extra=''):
     """root: relative path from this page to the site root, ending in / or empty."""
     nav = f"""<nav class="nav-boxes" aria-label="Contents">
       <div class="box"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a></div>
-      <div class="box"><a href="{root}vector-theory/concepts.html">Concepts</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>{nav_extra}</div>
+      <div class="box"><a href="{root}{CURRENT}/concepts.html">Concepts</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>{nav_extra}</div>
     </nav>"""
     if hero is None:
         # reading pages: a short band, so that the text starts near the top
         header = f"""<header class="band"><div class="wrap">
     <a class="home" href="{root}" aria-label="Vectors in Translation, front page">{mark_svg()}<span>Vectors in Translation</span></a>
-    <nav class="band-nav" aria-label="Contents"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a><a href="{root}vector-theory/concepts.html">Concepts</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button></nav>
+    <nav class="band-nav" aria-label="Contents"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a><a href="{root}{CURRENT}/concepts.html">Concepts</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button></nav>
   </div></header>"""
     else:
         header = f"""<header class="hero tr{' small' if small else ''}">
@@ -255,7 +256,7 @@ def reading(slug_, art, t, d, queries, terms_index):
             strip = lambda s: re.sub(r'^#+ ', '', s)
             hid = 'title' if k == 'title' else f's{pid}'
             tag = 'h2' if k == 'title' else 'h3'
-            where = '' if k == 'title' else f'<a class="pid" href="#{hid}">§ {pid}</a>'
+            where = f'<a class="pid" href="#{hid}">§ {pid}</a>' if k == 'heading' and pid.isdigit() else ''
             rows.append(f'<div class="par head {k}" id="{hid}"><div class="num">{where}</div>'
                         f'<{tag} class="en">{inline(strip(r["en"]))}</{tag}><{tag} lang="{lang}">{inline(strip(r["tr"]), tmarks, ref_ids)}</{tag}></div>')
             continue
@@ -326,7 +327,7 @@ def reading(slug_, art, t, d, queries, terms_index):
     rail = ('<aside class="rail" aria-label="Concept">'
             '<div class="box empty" id="concept-box" aria-live="polite"><p class="hint">Select an underlined word to see the concept here.</p></div></aside>')
     main = (title + bar + '<div class="layout"><div class="text">'
-            + f'<div class="reading" id="reading" data-version="{t["version"]}" data-lang-name="{esc(t["name"])}" data-english-name="{esc(t["english_name"])}" data-cite="{esc(art["cite_plain"])}">' + '\n'.join(rows) + '</div>' + '\n'.join(notes)
+            + f'<div class="reading" id="reading" data-version="{t["version"]}" data-lang-name="{esc(t["name"])}" data-english-name="{esc(t["english_name"])}" data-cite="{esc(art["cite_plain"])}" data-title="{esc(art["title"])}">' + '\n'.join(rows) + '</div>' + '\n'.join(notes)
             + '</div>' + rail + '</div>'
             + f'<script type="application/json" id="terms-data">{json.dumps(terms_index, ensure_ascii=False)}</script>')
     page(f'{slug_}/{lang}/index.html', f'{art["title"]}: {t["name"]}', None, main, '../../',
@@ -465,6 +466,8 @@ def article_page(slug_, art, counts):
         entries.append(f'<div class="item"><h3 lang="{t["lang"]}">{esc(t["name"])}</h3><div><p>Concepts decided. The text is not yet on this site.</p><p class="links"><a href="concepts.html">Concepts</a></p></div></div>')
     hero = (f'<p class="chip">Vector translation, from English</p><h1 class="hero-head">{esc(art["title"])}</h1>'
             f'<p class="standfirst">{esc(art["subtitle"])}. {art["cite"]}, <a href="{art["doi"]}">published text</a>, CC BY 4.0.</p>')
+    if art.get('coming'):
+        entries.append(f'<div class="item"><h3>In preparation</h3><div><p>{esc(art["coming"])}</p></div></div>')
     main = ('<section><div class="section-bar"><h2>Languages</h2></div>' + '\n'.join(entries) + '</section>'
             '<section><div class="section-bar"><h2>Across the languages</h2></div>'
             '<div class="item"><h3><a href="concepts.html">Concepts</a></h3><div><p>Each concept of the English with its rendering in every language and the alternatives set aside.</p></div></div>'
@@ -473,16 +476,17 @@ def article_page(slug_, art, counts):
 
 
 def front_page(arts):
-    vt = arts['vector-theory']
     hero = ('<p class="chip">Vector Humanities</p><h1 class="hero-head">Vectors in Translation</h1>'
-            '<p class="standfirst">Two articles by David M. Berry translated from English by vector translation, each shown beside the English, paragraph by paragraph, with its concepts and its corrections.</p>')
-    main = ('<section><div class="section-bar"><h2>Articles</h2></div>'
-            '<div class="item"><h3><a href="vector-theory/">Vector Theory</a></h3><div><p>Epistemology, Political Economy, and Probabilistic Computation. <i>Philosophy &amp; Technology</i> 39, 2026. ' + str(len(vt['texts'])) + ' translations on this site.</p><p class="links">' + ''.join(f'<a href="vector-theory/{t["lang"]}/" lang="{t["lang"]}">{esc(t["name"])}</a>' for t in vt['texts']) + '<a href="vector-theory/concepts.html">Concepts</a></p></div></div>'
-            '<div class="item"><h3>Synthetic media and computational capitalism</h3><div><p><i>AI &amp; Society</i> 40, 2025. In preparation in seven languages.</p></div></div></section>')
+            '<p class="standfirst">Articles by David M. Berry translated from English by vector translation, each shown beside the English, paragraph by paragraph, with its concepts and its corrections.</p>')
+    items = ''
+    for slug_, art in arts.items():
+        links = ''.join(f'<a href="{slug_}/{t["lang"]}/" lang="{t["lang"]}">{esc(t["name"])}</a>' for t in art['texts'])
+        n = len(art['texts'])
+        items += (f'<div class="item"><h3><a href="{slug_}/">{esc(art["title"])}</a></h3><div><p>{esc(art["subtitle"])}. {art["cite"]}. '
+                  f'{n} translation{"" if n == 1 else "s"} on this site.{" " + esc(art["coming"]) if art.get("coming") else ""}</p>'
+                  f'<p class="links">{links}<a href="{slug_}/concepts.html">Concepts</a></p></div></div>')
+    main = '<section><div class="section-bar"><h2>Articles</h2></div>' + items + '</section>'
     page('index.html', 'Vectors in Translation', hero, main, '', 'Articles by David M. Berry in vector translation.')
-    page('synthetic-media/index.html', 'Synthetic media and computational capitalism',
-         '<p class="chip">Vector translation, from English</p><h1 class="hero-head">Synthetic Media</h1><p class="standfirst">Synthetic media and computational capitalism. David M. Berry, <i>AI &amp; Society</i> 40, 2025.</p>',
-         '<p class="open">In preparation in seven languages. Nothing is on this site yet.</p>', '../', small=True)
 
 
 def copy_public(slug_, art, private):
@@ -528,7 +532,9 @@ def write(articles, data, private):
     (OUT / '.nojekyll').write_text('')
     for f in ('page.css', 'site.js'):
         shutil.copy(HERE / 'assets' / f, OUT / 'assets' / f)
+    global CURRENT
     for slug_, art in articles.items():
+        CURRENT = slug_
         d = data[slug_]
         # queries on the English are kept out of the public site: the file, when present, is in the ignored _tmp folder
         queries = []
@@ -550,4 +556,5 @@ def write(articles, data, private):
             counts[t['lang']] = corrections_page(slug_, art, t, private)
         article_page(slug_, art, counts)
         print(slug_, 'corrections', counts)
+    CURRENT = 'vector-theory'
     front_page(articles)

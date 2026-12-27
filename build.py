@@ -38,6 +38,21 @@ ARTICLES = {
         # languages with a glossary only, for the concepts table and the greyed entries of the language list
         'terms_only': [],
     },
+    'synthetic-media': {
+        'code': 'sm',
+        'ids': True,  # every paragraph of the English and of each translation begins with an id such as [S1.4]
+        'title': 'Synthetic Media',
+        'subtitle': 'Synthetic media and computational capitalism: towards a critical theory of artificial intelligence',
+        'cite': 'David M. Berry, <i>AI &amp; Society</i> 40, 2025, pp. 5257–5269',
+        'doi': 'https://doi.org/10.1007/s00146-025-02265-2',
+        'cite_plain': 'David M. Berry, “Synthetic media and computational capitalism: towards a critical theory of artificial intelligence”, AI & Society 40 (2025), pp. 5257–5269, https://doi.org/10.1007/s00146-025-02265-2',
+        'english': 'berry-synthetic-media/source/synthetic-media-en.md',
+        'texts': [
+            {'lang': 'es', 'name': 'Español', 'english_name': 'Spanish', 'folder': 'berry-synthetic-media/es', 'glossary': 'glossary.csv'},
+        ],
+        'terms_only': [],
+        'coming': 'Norwegian, Icelandic, French, German, Portuguese (Brazilian and European) and Turkish are in preparation.',
+    },
 }
 
 NOTE_DEF = re.compile(r'(?m)^\[\^([^\]]+)\]: *(.+)$')
@@ -136,6 +151,82 @@ def align(article, text):
     return {'rows': rows, 'notes': notes, 'tnotes': tnotes, 'problems': problems}
 
 
+PARA_ID = re.compile(r'^(?:> )?\[([ASD])(\d*)\.(\d+)\]\s*')
+
+
+def walk_ids(blocks):
+    """Headings, paragraphs by id, the title and keywords line, and the order they come in."""
+    heads, paras, extra, order, page = [], {}, {}, [], None
+    for b in blocks:
+        t = b['text']
+        if t.startswith('<!--'):
+            continue
+        if t.startswith('# '):
+            extra['title'] = b
+        elif t.startswith('## '):
+            heads.append(b)
+            order.append(('h', len(heads) - 1))
+        elif PARA_ID.match(t):
+            m = PARA_ID.match(t)
+            key = f'{m.group(1)}{m.group(2)}.{m.group(3)}'
+            rest = t[m.end():]
+            first = PAGE.match(rest)
+            if first:
+                page = first.group(1)
+            paras[key] = dict(b, text=PAGE.sub('', rest).strip(), page=page)
+            marks = PAGE.findall(rest)
+            if marks:
+                page = marks[-1]
+            order.append(('p', key))
+        elif t.startswith('**'):
+            extra['keywords'] = b
+            order.append(('k', None))
+    return heads, paras, extra, order
+
+
+def align_ids(article, text):
+    """As align(), for an article whose paragraphs carry ids: paragraphs pair by id, headings by their order."""
+    en_blocks, en_notes = parse([PRIVATE / article['english']])
+    folder = PRIVATE / text['folder']
+    tr_blocks, tr_notes = parse(sorted((folder / text.get('tr_dir', 'text/translation')).glob('0*.md')))
+    lit_blocks, _ = parse(sorted((folder / text.get('lit_dir', 'text/literal')).glob('0*.md')))
+    eh, ep, ex, order = walk_ids(en_blocks)
+    th, tp, tx, _ = walk_ids(tr_blocks)
+    _, lp, _, _ = walk_ids(lit_blocks)
+    problems, rows = [], []
+    if len(eh) != len(th):
+        problems.append(f'headings: English {len(eh)}, translation {len(th)}')
+    missing = [k for k in ep if k not in tp]
+    if missing:
+        problems.append(f'paragraphs missing from the translation: {missing}')
+    nolit = [k for k in ep if k not in lp]
+    if nolit:
+        problems.append(f'paragraphs with no literal version: {len(nolit)} of {len(ep)}')
+    strip = lambda s_: re.sub(r'^#+ ', '', s_)
+    rows.append({'id': 'title', 'kind': 'title', 'page': None, 'en': ex['title']['text'], 'tr': tx['title']['text'], 'lit': None,
+                 'file': tx['title']['file'], 'line': tx['title']['line']})
+    for kind, key in order:
+        if kind == 'h':
+            name = strip(eh[key]['text'])
+            if name in ('Abstract', 'Notes') or key >= len(th):
+                continue
+            pid = name.split()[0] if name[0].isdigit() else re.sub(r'[^a-z]+', '-', name.lower()).strip('-')
+            rows.append({'id': pid, 'kind': 'heading', 'page': None, 'en': eh[key]['text'], 'tr': th[key]['text'], 'lit': None,
+                         'file': th[key]['file'], 'line': th[key]['line']})
+        elif kind == 'k':
+            if 'keywords' in tx:
+                rows.append({'id': 'keywords', 'kind': 'keywords', 'page': None, 'en': ex['keywords']['text'], 'tr': tx['keywords']['text'],
+                             'lit': None, 'file': tx['keywords']['file'], 'line': tx['keywords']['line']})
+        elif key in tp:
+            a, t_ = ep[key], tp[key]
+            pid = 'abstract' if key[0] == 'A' else key[1:] if key[0] == 'S' else key
+            rows.append({'id': pid, 'kind': 'abstract' if key[0] == 'A' else 'p', 'page': a.get('page'), 'en': a['text'], 'tr': t_['text'],
+                         'lit': lp[key]['text'] if key in lp else None, 'file': t_['file'], 'line': t_['line']})
+    notes = [{'n': k, 'en': v, 'tr': tr_notes.get(k)} for k, v in en_notes.items()]
+    tnotes = [{'k': k, 'text': v} for k, v in tr_notes.items() if not k.isdigit()]
+    return {'rows': rows, 'notes': notes, 'tnotes': tnotes, 'problems': problems}
+
+
 def glossary(path):
     """Rows of a glossary as source, target, competitors, match, whatever the file's columns."""
     out = []
@@ -159,7 +250,7 @@ def collect():
     for slug, art in ARTICLES.items():
         d = {'texts': {}, 'glossaries': {}}
         for t in art['texts']:
-            d['texts'][t['lang']] = align(art, t)
+            d['texts'][t['lang']] = (align_ids if art.get('ids') else align)(art, t)
         for t in art['texts'] + art['terms_only']:
             p = PRIVATE / t['folder'] / t['glossary']
             if p.exists():
