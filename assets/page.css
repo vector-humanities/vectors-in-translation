@@ -59,7 +59,7 @@ section[id], div[id] { scroll-margin-top: 16px; }
 .par.cols { padding-top: 14px; }
 .par h2, .par h3 { font: 400 26px/1.12 var(--head); color: var(--ink); margin: 0; }
 .par h2 { font-size: 30px; }
-.par p { margin: 0; font-size: var(--read-size, 16px); line-height: var(--read-lead, 1.55); hyphens: auto; }
+.par p { margin: 0; font-size: var(--read-size, 16px); line-height: var(--read-lead, 1.5); hyphens: auto; }
 .par > .en { padding-right: 28px; border-right: 1px solid var(--rule); }
 .par.head > .en { border-right: 0; }
 .par:target { background: color-mix(in srgb, var(--solid-front) 6%, transparent); }

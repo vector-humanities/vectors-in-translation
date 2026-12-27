@@ -195,8 +195,8 @@ def langs_nav(art, current, root):
 TYPE_BUTTONS = (
     '<button type="button" data-type="size" data-step="-1" aria-label="Smaller text" title="Smaller text"><span class="a-small">A</span></button>'
     '<button type="button" data-type="size" data-step="1" aria-label="Larger text" title="Larger text"><span class="a-large">A</span></button>'
-    '<button type="button" data-type="lead" data-step="-1" aria-label="Closer lines" title="Closer lines"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7h14M3 10h14M3 13h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>'
-    '<button type="button" data-type="lead" data-step="1" aria-label="Wider lines" title="Wider lines"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 4h14M3 10h14M3 16h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>'
+    '<button type="button" data-type="lead" data-step="-1" aria-label="Closer line spacing" title="Closer line spacing (1, 1.5, 2)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7h14M3 10h14M3 13h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>'
+    '<button type="button" data-type="lead" data-step="1" aria-label="Wider line spacing" title="Wider line spacing (1, 1.5, 2)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 4h14M3 10h14M3 16h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>'
     '<button type="button" data-type="reset" aria-label="Reset text" title="Reset text"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1M4 3.5v3h3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
 
 

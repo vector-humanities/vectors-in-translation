@@ -54,8 +54,11 @@
     });
 
     // text size and line spacing, kept between visits
-    var type = { size: 16, lead: 1.55 }, limits = { size: [13, 24, 1], lead: [1.25, 2.05, 0.1] };
+    var type = { size: 16, lead: 1.5 }, limits = { size: [13, 24, 1] }, leads = [1, 1.5, 2];
     try { var saved = JSON.parse(localStorage.getItem('tr-type') || 'null'); if (saved) type = saved; } catch (e) {}
+    // line spacing is single, one and a half, or double: an older saved value goes to the nearest
+    function nearestLead(v) { return leads.reduce(function (a, b) { return Math.abs(b - v) < Math.abs(a - v) ? b : a; }); }
+    type.lead = nearestLead(Number(type.lead) || 1.5);
     function setType() {
       body.style.setProperty('--read-size', type.size + 'px');
       body.style.setProperty('--read-lead', String(Math.round(type.lead * 100) / 100));
@@ -64,11 +67,10 @@
     document.querySelectorAll('button[data-type]').forEach(function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-type');
-        if (k === 'reset') { type = { size: 16, lead: 1.55 }; }
-        else {
-          var l = limits[k], v = type[k] + l[2] * Number(b.getAttribute('data-step'));
-          type[k] = Math.min(l[1], Math.max(l[0], Math.round(v * 100) / 100));
-        }
+        var step = Number(b.getAttribute('data-step'));
+        if (k === 'reset') { type = { size: 16, lead: 1.5 }; }
+        else if (k === 'lead') { type.lead = leads[Math.min(leads.length - 1, Math.max(0, leads.indexOf(type.lead) + step))]; }
+        else { type.size = Math.min(limits.size[1], Math.max(limits.size[0], type.size + step)); }
         setType();
       });
     });
