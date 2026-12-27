@@ -50,6 +50,7 @@ ARTICLES = {
         'texts': [
             {'lang': 'nb', 'name': 'Norsk bokmål', 'english_name': 'Norwegian', 'folder': 'berry-synthetic-media/no', 'glossary': 'glossary.csv',
              'lit_note': 'The Norwegian literal version has not had the later corrections of wording.'},
+            {'lang': 'is', 'name': 'Íslenska', 'english_name': 'Icelandic', 'folder': 'berry-synthetic-media/is', 'glossary': 'glossary.csv'},
             {'lang': 'de', 'name': 'Deutsch', 'english_name': 'German', 'folder': 'berry-synthetic-media/de', 'glossary': 'glossary.csv'},
             {'lang': 'es', 'name': 'Español', 'english_name': 'Spanish', 'folder': 'berry-synthetic-media/es', 'glossary': 'glossary.csv'},
             {'lang': 'pt-BR', 'name': 'Português (Brasil)', 'english_name': 'Brazilian Portuguese', 'folder': 'berry-synthetic-media/pt',
@@ -58,7 +59,7 @@ ARTICLES = {
              'glossary': 'glossary-pt.csv', 'tr_dir': 'text/translation-pt', 'lit_dir': 'text/literal-pt', 'pdf': '*-PT-*(Current).pdf'},
         ],
         'terms_only': [],
-        'coming': 'Icelandic, French and Turkish are in preparation.',
+        'coming': 'French and Turkish are in preparation.',
     },
 }
 
