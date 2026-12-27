@@ -57,9 +57,10 @@ ARTICLES = {
              'glossary': 'glossary-br.csv', 'tr_dir': 'text/translation-br', 'lit_dir': 'text/literal-br', 'pdf': '*-BR-*(Current).pdf'},
             {'lang': 'pt-PT', 'name': 'Português (Portugal)', 'english_name': 'European Portuguese', 'folder': 'berry-synthetic-media/pt',
              'glossary': 'glossary-pt.csv', 'tr_dir': 'text/translation-pt', 'lit_dir': 'text/literal-pt', 'pdf': '*-PT-*(Current).pdf'},
+            {'lang': 'tr', 'name': 'Türkçe', 'english_name': 'Turkish', 'folder': 'berry-synthetic-media/tr', 'glossary': 'glossary.csv'},
         ],
         'terms_only': [],
-        'coming': 'French and Turkish are in preparation.',
+        'coming': 'French is in preparation.',
     },
 }
 
