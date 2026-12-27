@@ -233,7 +233,7 @@ def reading(slug_, art, t, d, queries, terms_index):
         comment = f'{REPO}/issues/new?title={quote(gid)}&body={quote(body)}'
         page_ = f'<span>p. {r["page"]}</span>' if r.get('page') else ''
         return (f'<div class="where"><a class="pid" href="#{pid}" title="Link to this paragraph">{pid}</a>{page_}'
-                f'<a href="{edit}">Edit</a><a href="{comment}">Comment</a></div>')
+                f'<button type="button" class="share" data-share="{pid}">Share</button><a href="{edit}">Edit</a><a href="{comment}">Comment</a></div>')
 
     rows = [f'<div class="par head cols"><div></div><div class="cols-head en">English, as published</div><div class="cols-head">{esc(t["name"])}</div></div>']
     for r in text['rows']:
@@ -264,7 +264,7 @@ def reading(slug_, art, t, d, queries, terms_index):
                         h, ok = mark_phrase(h, q['phrase'], q['n'], q.get('context'))
                         if ok:
                             placed.add(q['n'])
-                en += f'<span class="s" data-g="{ge[i]}">{mark_terms(h, en_pats, "en", seen_e)}</span>'
+                en += f'<span class="s" data-g="{ge[i]}" data-i="{i}">{mark_terms(h, en_pats, "en", seen_e)}</span>'
             for i, sen in enumerate(st):
                 tr += f'<span class="s" data-g="{gt[i]}">{mark_terms(inline(sen, tmarks, ref_ids), pats, "tr", seen_t)}</span>'
             for q in by_at.get(pid, []):
@@ -301,7 +301,7 @@ def reading(slug_, art, t, d, queries, terms_index):
             f'<p class="standfirst">{esc(art["subtitle"])}. {art["cite"]}. The English article beside the translation, paragraph by paragraph.</p>')
     main = (langs_nav(art, lang, '../../') + state + '<div class="typebar" role="toolbar" aria-label="Text size, line spacing and sentence matching">' + TYPE_BUTTONS
             + '<button type="button" data-toggle="sent" aria-pressed="false" aria-label="Match sentences" title="Match sentences"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 6h6M12 6h6M2 14h6M12 14h6M8 6c2 0 2 8 4 8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button></div>'
-            + '<div class="reading" id="reading">' + '\n'.join(rows) + '</div>' + '\n'.join(notes)
+            + f'<div class="reading" id="reading" data-version="{t["version"]}" data-lang-name="{esc(t["name"])}" data-english-name="{esc(t["english_name"])}" data-cite="{esc(art["cite_plain"])}">' + '\n'.join(rows) + '</div>' + '\n'.join(notes)
             + f'<script type="application/json" id="terms-data">{json.dumps(terms_index, ensure_ascii=False)}</script>')
     page(f'{slug_}/{lang}/index.html', f'{art["title"]}: {t["name"]}', hero, main, '../../',
          f'{art["title"]} by David M. Berry, English beside the {t["english_name"]} vector translation.', small=True, nav_extra=settings)

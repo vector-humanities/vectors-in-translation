@@ -53,6 +53,80 @@
       apply();
     });
 
+    // share: a paragraph, or the marked sentence, in this language against the English.
+    // A sentence link names the English sentence by number and by its first characters, so it still finds the
+    // sentence after the text changes, and works in every language.
+    function squash(x) { return x.normalize('NFC').replace(/[\s\u00a0\u200b*]+/g, ''); }
+    function plain(el) { var c = el.cloneNode(true); c.querySelectorAll('sup').forEach(function (x) { x.remove(); }); return c.textContent.replace(/\s+/g, ' ').trim(); }
+    function texts(par, g) {
+      var pick = function (side) {
+        var all = Array.prototype.slice.call(par.querySelectorAll(side + ' .s'));
+        if (g !== null) all = all.filter(function (x) { return x.getAttribute('data-g') === g; });
+        return all.map(plain).join(' ');
+      };
+      return { en: pick('.en'), tr: pick('.tr > p') };
+    }
+    function setSentences(on) {
+      var box = document.querySelector('input[data-show="sent"]');
+      if (box && box.checked !== on) { box.checked = on; box.dispatchEvent(new Event('change')); }
+    }
+    function shareBox(par) {
+      var old = document.querySelector('.sharebox'), same = old && old.parentNode === par;
+      if (old) old.remove();
+      if (same) return;
+      var on = par.querySelector('.en .s.on'), g = on ? on.getAttribute('data-g') : null;
+      var pid = par.id, t = texts(par, g), base = location.href.split('#')[0].split('?')[0];
+      var url = base + '#' + pid + (on ? ';s=' + on.getAttribute('data-i') + ';q=' + encodeURIComponent(squash(plain(on)).slice(0, 16)) : '');
+      var what = on ? 'sentence in paragraph ' + pid : 'paragraph ' + pid;
+      var note = reading.getAttribute('data-cite') + ', ' + what + '. ' + reading.getAttribute('data-english-name') + ' vector translation, version ' + reading.getAttribute('data-version') + ', preliminary.';
+      var both = 'English: ' + t.en + '\n\n' + reading.getAttribute('data-lang-name') + ': ' + t.tr + '\n\n' + note + '\n' + url;
+      var box = document.createElement('div'); box.className = 'sharebox';
+      var p = document.createElement('p'); p.className = 'label'; p.textContent = 'Share this ' + (on ? 'sentence' : 'paragraph') + ' against the English'; box.appendChild(p);
+      var inp = document.createElement('input'); inp.readOnly = true; inp.value = url; inp.setAttribute('aria-label', 'Link'); box.appendChild(inp);
+      var acts = document.createElement('div'); acts.className = 'acts';
+      var said = document.createElement('p'); said.className = 'said'; said.setAttribute('aria-live', 'polite');
+      function copier(label, value, done) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+        b.addEventListener('click', function () {
+          var ok = function () { said.textContent = done; };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(ok, function () { inp.select(); said.textContent = 'Copying is not allowed here. The link is selected.'; });
+          else { inp.select(); said.textContent = 'The link is selected.'; }
+        });
+        acts.appendChild(b);
+      }
+      copier('Copy link', url, 'Link copied.');
+      copier('Copy both texts', both, 'English, ' + reading.getAttribute('data-lang-name') + ', citation and link copied.');
+      var mail = document.createElement('a'); mail.textContent = 'Email';
+      mail.href = 'mailto:?subject=' + encodeURIComponent('Vector Theory, ' + what + ', ' + reading.getAttribute('data-lang-name')) + '&body=' + encodeURIComponent(both);
+      acts.appendChild(mail);
+      box.appendChild(acts);
+      if (!on) { var hint = document.createElement('p'); hint.className = 'said'; hint.textContent = 'To share one sentence, turn on Match sentences, select the sentence, then choose Share.'; box.appendChild(hint); }
+      box.appendChild(said);
+      par.appendChild(box);
+    }
+    reading.addEventListener('click', function (e) { var b = e.target.closest('button.share'); if (b) shareBox(b.closest('.par')); });
+    function openLink() {
+      var m = decodeURIComponent(location.hash.slice(1)).match(/^([^;]+);s=(\d+);q=(.*)$/);
+      if (!m) return;
+      var par = document.getElementById(m[1]), old = document.querySelector('.notice');
+      if (old) old.remove();
+      var find = function (scope) { return Array.prototype.slice.call(scope.querySelectorAll('.en .s')).filter(function (x) { return squash(plain(x)).indexOf(m[3]) === 0; })[0]; };
+      var sen = par && par.querySelector('.en .s[data-i="' + m[2] + '"]');
+      if (!sen || squash(plain(sen)).indexOf(m[3]) !== 0) sen = (par && find(par)) || find(reading);
+      if (!sen) {
+        var n = document.createElement('p'); n.className = 'notice';
+        n.textContent = 'The sentence this link was made for is no longer in the text as it was. ' + (par ? 'Its paragraph is shown.' : '');
+        (par || reading).parentNode.insertBefore(n, par || reading);
+        if (par) par.scrollIntoView({ block: 'start' });
+        return;
+      }
+      setSentences(true);
+      document.querySelectorAll('.s.on').forEach(function (x) { x.classList.remove('on'); });
+      sen.closest('.par').querySelectorAll('.s[data-g="' + sen.getAttribute('data-g') + '"]').forEach(function (x) { x.classList.add('on'); });
+      sen.scrollIntoView({ block: 'center' });
+    }
+    window.addEventListener('hashchange', openLink);
+
     // text size and line spacing, kept between visits
     var type = { size: 16, lead: 1.5 }, limits = { size: [13, 24, 1] }, leads = [1, 1.5, 2];
     try { var saved = JSON.parse(localStorage.getItem('tr-type') || 'null'); if (saved) type = saved; } catch (e) {}
@@ -140,6 +214,7 @@
       document.querySelectorAll('.s.on').forEach(function (x) { x.classList.remove('on'); });
       if (!was) sen.closest('.par').querySelectorAll('.s[data-g="' + g + '"]').forEach(function (x) { x.classList.add('on'); });
     });
+    openLink();
     reading.addEventListener('keydown', function (e) {
       if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('term')) { e.preventDefault(); open(e.target); }
     });

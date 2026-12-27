@@ -17,6 +17,7 @@ ARTICLES = {
         'subtitle': 'Epistemology, Political Economy, and Probabilistic Computation',
         'cite': 'David M. Berry, <i>Philosophy &amp; Technology</i> 39, article 149, 2026',
         'doi': 'https://doi.org/10.1007/s13347-026-01162-w',
+        'cite_plain': 'David M. Berry, “Vector Theory: Epistemology, Political Economy, and Probabilistic Computation”, Philosophy & Technology 39, article 149 (2026), https://doi.org/10.1007/s13347-026-01162-w',
         'english': 'berry-vector-theory/source/vector-theory-en.md',
         # languages with a full text; order is the order of the language switch
         'texts': [

@@ -114,6 +114,20 @@ section[id], div[id] { scroll-margin-top: 16px; }
 .typebar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .settings-panel label + .facts { margin-bottom: 10px; }
 
+/* sharing a paragraph or a sentence against the English */
+.where .share { display: block; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.where .share:hover { text-decoration: underline; }
+.sharebox { grid-column: 2 / 4; margin-top: 14px; padding: 10px 16px 12px; border-top: 1px solid var(--ink); background: color-mix(in srgb, var(--solid-front) 7%, var(--bg)); font: 500 13.5px/1.45 var(--sans); color: var(--text); }
+.sharebox .label { margin: 0 0 6px; }
+.sharebox input { width: 100%; font: 500 13px var(--sans); padding: 5px 8px; border: 1px solid var(--ink); border-radius: 3px; background: var(--bg); color: var(--ink); }
+.sharebox .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.sharebox .acts button, .sharebox .acts a { font: 600 13px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--ink); border-radius: 3px; padding: 4px 10px; cursor: pointer; text-decoration: none; }
+.sharebox .acts button:hover, .sharebox .acts a:hover { background: var(--ink); color: var(--bg); }
+.sharebox .said { margin: 8px 0 0; min-height: 1.4em; color: var(--grey); }
+.hide-en .sharebox { grid-column: 2 / 3; }
+.notice { margin: 12px 0 0; padding: 8px 12px; border: 1px solid var(--solid-point); border-radius: 3px; font: 500 13.5px/1.45 var(--sans); color: var(--ink); }
+@media (max-width: 900px) { .sharebox, .hide-en .sharebox { grid-column: 1; } .where .share { display: inline; margin-right: 12px; } }
+
 /* English hidden: one reading column */
 .hide-en .par { grid-template-columns: 78px minmax(0, 760px); }
 .hide-en .par > .en { display: none; }
