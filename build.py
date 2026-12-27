@@ -48,10 +48,11 @@ ARTICLES = {
         'cite_plain': 'David M. Berry, “Synthetic media and computational capitalism: towards a critical theory of artificial intelligence”, AI & Society 40 (2025), pp. 5257–5269, https://doi.org/10.1007/s00146-025-02265-2',
         'english': 'berry-synthetic-media/source/synthetic-media-en.md',
         'texts': [
+            {'lang': 'de', 'name': 'Deutsch', 'english_name': 'German', 'folder': 'berry-synthetic-media/de', 'glossary': 'glossary.csv'},
             {'lang': 'es', 'name': 'Español', 'english_name': 'Spanish', 'folder': 'berry-synthetic-media/es', 'glossary': 'glossary.csv'},
         ],
         'terms_only': [],
-        'coming': 'Norwegian, Icelandic, French, German, Portuguese (Brazilian and European) and Turkish are in preparation.',
+        'coming': 'Norwegian, Icelandic, French, Portuguese (Brazilian and European) and Turkish are in preparation.',
     },
 }
 
