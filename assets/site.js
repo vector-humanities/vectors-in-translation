@@ -224,7 +224,7 @@
     });
 
     // text size and line spacing, kept between visits
-    var type = { size: 16, lead: 1.5 }, limits = { size: [13, 24, 1] }, leads = [1, 1.5, 2];
+    var type = { size: 16, lead: 1.5 }, limits = { size: [13, 24, 1] }, leads = [1.25, 1.5, 2];
     try { var saved = JSON.parse(localStorage.getItem('tr-type') || 'null'); if (saved) type = saved; } catch (e) {}
     // line spacing is single, one and a half, or double: an older saved value goes to the nearest
     function nearestLead(v) { return leads.reduce(function (a, b) { return Math.abs(b - v) < Math.abs(a - v) ? b : a; }); }

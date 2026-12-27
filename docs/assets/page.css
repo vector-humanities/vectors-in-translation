@@ -365,3 +365,4 @@ ins { text-decoration: none; background: color-mix(in srgb, var(--solid-front) 1
 .review .do { display: flex; flex-direction: column; gap: 6px; }
 .review .none { font: 500 14px var(--sans); color: var(--grey); margin: 14px 0; }
 @media (max-width: 800px) { .sug { grid-template-columns: 1fr; row-gap: 8px; } }
+.typeset .lead, .bar-type .lead { width: auto; min-width: 30px; padding: 0 6px; }

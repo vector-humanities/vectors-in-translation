@@ -207,7 +207,7 @@ def langs_nav(art, current, root):
 TYPE_BUTTONS = (
     '<button type="button" data-type="size" data-step="-1" aria-label="Smaller text" title="Smaller text"><span class="a-small">A</span></button>'
     '<button type="button" data-type="size" data-step="1" aria-label="Larger text" title="Larger text"><span class="a-large">A</span></button>'
-    '<button type="button" class="lead" data-type="lead" data-value="1" aria-pressed="false" aria-label="Line spacing 1" title="Line spacing 1">1</button>'
+    '<button type="button" class="lead" data-type="lead" data-value="1.25" aria-pressed="false" aria-label="Line spacing 1.25" title="Line spacing 1.25">1.25</button>'
     '<button type="button" class="lead" data-type="lead" data-value="1.5" aria-pressed="true" aria-label="Line spacing 1.5" title="Line spacing 1.5">1.5</button>'
     '<button type="button" class="lead" data-type="lead" data-value="2" aria-pressed="false" aria-label="Line spacing 2" title="Line spacing 2">2</button>'
     '<button type="button" data-type="reset" aria-label="Reset text" title="Reset text"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1M4 3.5v3h3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
