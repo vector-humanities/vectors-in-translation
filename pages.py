@@ -200,7 +200,6 @@ def langs_nav(art, current, root):
         items.append(f'<a href="{root}vector-theory/{t["lang"]}/" data-keep-hash{cur} lang="{t["lang"]}">{esc(t["name"])}</a>')
     for t in art['terms_only']:
         items.append(f'<a class="soon" href="{root}vector-theory/concepts.html" lang="{t["lang"]}">{esc(t["name"])}, concepts</a>')
-    items.append('<span class="soon" lang="tr">Türkçe, in preparation</span>')
     return '<nav class="langs" aria-label="Language">' + ''.join(items) + '</nav>'
 
 
@@ -306,7 +305,6 @@ def reading(slug_, art, t, d, queries, terms_index):
     pdf = t.get('pdf_name')
     picks = ''.join(f'<a href="../{x["lang"]}/" data-keep-hash lang="{x["lang"]}"{" aria-current=\"true\"" if x["lang"] == lang else ""}>{esc(x["name"])}</a>' for x in art['texts'])
     picks += ''.join(f'<a class="soon" href="../concepts.html" lang="{x["lang"]}">{esc(x["name"])}, concepts only</a>' for x in art['terms_only'])
-    picks += '<span class="soon" lang="tr">Türkçe, in preparation</span>'
     bar = f"""<div class="readbar"><div class="readbar-in">
     <details class="pick pop"><summary lang="{lang}" title="Language">{esc(t['name'])}</summary><div class="pick-list">{picks}</div></details>
     <p class="state">Preliminary, version {t['version']}, {t['date']}. Not yet read by {'an' if t['english_name'][0] in 'AEIOU' else 'a'} {t['english_name']} speaker. <a href="corrections.html">Corrections</a></p>
@@ -320,7 +318,7 @@ def reading(slug_, art, t, d, queries, terms_index):
     <details class="sharemenu pop"><summary class="btn ico" aria-label="Share" title="Share the marked sentence, or the paragraph at the top of the window"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg></summary><div class="menu right"><p class="what"></p><div class="share-items"></div></div></details>
     {f'<a class="btn ico" href="{quote(pdf)}" download aria-label="Download the PDF" title="Download the PDF"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5V15M7.5 11 12 15.5 16.5 11M5 20.5h14"/></svg></a>' if pdf else ''}
     <details class="settings pop"><summary class="btn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></summary><div class="settings-panel"><p class="label">Settings</p>
-      <label><input type="checkbox" data-show="lit"> Literal version</label><p class="facts">A close, word-for-word version of the English, shown under each paragraph.</p>
+      <label><input type="checkbox" data-show="lit"> Literal version</label><p class="facts">A close, word-for-word version of the English, shown under each paragraph.{' ' + esc(t['lit_note']) if t.get('lit_note') else ''}</p>
       <p class="label text-label">Text</p><div class="typeset" role="group" aria-label="Text size and line spacing">{TYPE_BUTTONS}</div></div></details>
   </div></div>"""
     title = (f'<div class="titleblock"><h1>{esc(art["title"])}</h1>'
@@ -465,7 +463,6 @@ def article_page(slug_, art, counts):
                        f'<p class="links"><a href="{t["lang"]}/">Read beside the English</a><a href="{t["lang"]}/corrections.html">Corrections</a></p></div></div>')
     for t in art['terms_only']:
         entries.append(f'<div class="item"><h3 lang="{t["lang"]}">{esc(t["name"])}</h3><div><p>Concepts decided. The text is not yet on this site.</p><p class="links"><a href="concepts.html">Concepts</a></p></div></div>')
-    entries.append('<div class="item"><h3 lang="tr">Türkçe</h3><div><p>In preparation.</p></div></div>')
     hero = (f'<p class="chip">Vector translation, from English</p><h1 class="hero-head">{esc(art["title"])}</h1>'
             f'<p class="standfirst">{esc(art["subtitle"])}. {art["cite"]}, <a href="{art["doi"]}">published text</a>, CC BY 4.0.</p>')
     main = ('<section><div class="section-bar"><h2>Languages</h2></div>' + '\n'.join(entries) + '</section>'

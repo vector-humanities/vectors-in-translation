@@ -32,6 +32,8 @@ ARTICLES = {
              'glossary': 'glossary-pt-BR.csv', 'tr_dir': 'text/pt-BR', 'pdf': '*-BR-*(Current).pdf'},
             {'lang': 'pt-PT', 'name': 'Português (Portugal)', 'english_name': 'European Portuguese', 'folder': 'berry-vector-theory-pt',
              'glossary': 'glossary-pt-PT.csv', 'tr_dir': 'text/pt-PT', 'pdf': '*-PT-*(Current).pdf'},
+            {'lang': 'tr', 'name': 'Türkçe', 'english_name': 'Turkish', 'folder': 'berry-vector-theory-tr', 'glossary': 'glossary.csv',
+             'lit_note': 'The Turkish literal version is a first draft that no reviewer has read. Later corrections to the translation were not carried into it.'},
         ],
         # languages with a glossary only, for the concepts table and the greyed entries of the language list
         'terms_only': [],
