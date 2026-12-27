@@ -48,6 +48,8 @@ ARTICLES = {
         'cite_plain': 'David M. Berry, “Synthetic media and computational capitalism: towards a critical theory of artificial intelligence”, AI & Society 40 (2025), pp. 5257–5269, https://doi.org/10.1007/s00146-025-02265-2',
         'english': 'berry-synthetic-media/source/synthetic-media-en.md',
         'texts': [
+            {'lang': 'nb', 'name': 'Norsk bokmål', 'english_name': 'Norwegian', 'folder': 'berry-synthetic-media/no', 'glossary': 'glossary.csv',
+             'lit_note': 'The Norwegian literal version has not had the later corrections of wording.'},
             {'lang': 'de', 'name': 'Deutsch', 'english_name': 'German', 'folder': 'berry-synthetic-media/de', 'glossary': 'glossary.csv'},
             {'lang': 'es', 'name': 'Español', 'english_name': 'Spanish', 'folder': 'berry-synthetic-media/es', 'glossary': 'glossary.csv'},
             {'lang': 'pt-BR', 'name': 'Português (Brasil)', 'english_name': 'Brazilian Portuguese', 'folder': 'berry-synthetic-media/pt',
@@ -56,7 +58,7 @@ ARTICLES = {
              'glossary': 'glossary-pt.csv', 'tr_dir': 'text/translation-pt', 'lit_dir': 'text/literal-pt', 'pdf': '*-PT-*(Current).pdf'},
         ],
         'terms_only': [],
-        'coming': 'Norwegian, Icelandic, French and Turkish are in preparation.',
+        'coming': 'Icelandic, French and Turkish are in preparation.',
     },
 }
 
@@ -199,7 +201,9 @@ def align_ids(article, text):
     th, tp, tx, _ = walk_ids(tr_blocks)
     _, lp, _, _ = walk_ids(lit_blocks)
     problems, rows = [], []
-    if len(eh) != len(th):
+    # a translation may keep its notes at the end of each section file and so have no "Notes" heading
+    notes_head = 1 if eh and re.sub(r'^#+ ', '', eh[-1]['text']) == 'Notes' else 0
+    if len(th) not in (len(eh), len(eh) - notes_head):
         problems.append(f'headings: English {len(eh)}, translation {len(th)}')
     missing = [k for k in ep if k not in tp]
     if missing:
