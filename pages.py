@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / 'docs'
 REPO = 'https://github.com/vector-humanities/vectors-in-translation'  # placeholder: the repository is not yet created or named
 VH = 'https://vector-humanities.github.io/'
+SITE = 'https://vector-humanities.github.io/vectors-in-translation/'
 METHOD = 'https://vector-humanities.github.io/vector-translation/'
 FONTS = 'https://fonts.googleapis.com/css2?family=Gloock&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Familjen+Grotesk:wght@500;600;700&display=swap'
 STYLE = 'https://vector-humanities.github.io/assets/style.css?v=15'
@@ -168,6 +169,15 @@ def page(path, title, hero, main, root, desc='', small=False, nav_extra=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title if title == 'Vectors in Translation' else title + ', Vectors in Translation')}</title>
 <meta name="description" content="{esc(desc)}">
+<meta property="og:site_name" content="Vectors in Translation">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{SITE}{path[:-10] if path.endswith('index.html') else path}">
+<meta property="og:image" content="https://vector-humanities.github.io/assets/og-card.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 {THEME_HEAD}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
