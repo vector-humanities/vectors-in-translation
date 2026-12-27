@@ -99,11 +99,9 @@
         };
       }
       item('Copy link', copy(d.url));
-      item('Copy both texts', copy(d.both));
       var mail = document.createElement('a'); mail.textContent = 'Email';
       mail.href = 'mailto:?subject=' + encodeURIComponent(d.title) + '&body=' + encodeURIComponent(d.both);
       into.appendChild(mail);
-      if (navigator.share) item('Messages and other apps', function () { navigator.share({ title: d.title, text: d.both }).catch(function () {}); });
       return d;
     }
     document.querySelectorAll('details.num').forEach(function (d) {
