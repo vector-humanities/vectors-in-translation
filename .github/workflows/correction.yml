@@ -38,8 +38,13 @@ jobs:
           git add docs
           git commit -F _correction/commit.txt
           git push origin "correction/$ISSUE_NUMBER"
-          gh pr create --base main --head "correction/$ISSUE_NUMBER" --title "$(cat _correction/title.txt)" --body-file _correction/pr.txt
           gh issue edit "$ISSUE_NUMBER" --add-label correction || true
+          # Where the organisation lets workflows open pull requests, open it. Where it does not, the branch is ready
+          # and a comment on the issue gives the link that opens the pull request in one step.
+          if ! gh pr create --base main --head "correction/$ISSUE_NUMBER" --title "$(cat _correction/title.txt)" --body-file _correction/pr.txt; then
+            printf 'The change is ready on the branch `correction/%s`. Open the pull request: %s/%s/compare/main...correction/%s?expand=1\n' "$ISSUE_NUMBER" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$ISSUE_NUMBER" > _correction/ready.txt
+            gh issue comment "$ISSUE_NUMBER" --body-file _correction/ready.txt
+          fi
 
       - name: Say why there is no pull request
         if: steps.apply.outputs.ok != 'true'

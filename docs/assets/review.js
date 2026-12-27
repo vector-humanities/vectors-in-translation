@@ -45,14 +45,16 @@
            '\nORIGIN: witness reader' + (c.credit && c.credit !== 'No name given.' ? ' ' + c.credit : '') + ' (' + c.url + ')\n';
   }
 
+  var branches = {};
   function row(c, pulls) {
     var r = el('div', 'sug'), id = el('div', 'id', 'Paragraph ' + c.par), mid = el('div'), does = el('div', 'do');
     id.appendChild(el('span', '', 'Version ' + c.version)); id.appendChild(el('span', '', c.when));
     id.appendChild(el('span', '', c.credit && c.credit !== 'No name given.' ? 'from ' + c.credit : 'no name given'));
     var diff = el('p'); diff.lang = c.lang; diff.textContent = 'Reading the current wording.';
     mid.appendChild(diff); mid.appendChild(el('p', 'why', c.why || 'No reason given.'));
-    var pr = pulls['correction/' + c.n];
-    var open = el('a', 'go', pr ? 'Open the pull request' : 'Open the suggestion'); open.href = pr || c.url; does.appendChild(open);
+    var pr = pulls['correction/' + c.n], ready = branches['correction/' + c.n];
+    var open = el('a', 'go', pr ? 'Open the pull request' : ready ? 'Make the pull request' : 'Open the suggestion');
+    open.href = pr || (ready ? data.repo + '/compare/main...correction/' + c.n + '?expand=1' : c.url); does.appendChild(open);
     var copy = el('button', '', 'Copy as a change list'); copy.type = 'button'; does.appendChild(copy);
     var aside = el('a', '', 'Set aside, on GitHub'); aside.href = c.url; does.appendChild(aside);
     var old = '';
@@ -97,8 +99,10 @@
 
   Promise.all([
     fetch(api + '/issues?state=open&per_page=100').then(function (r) { if (!r.ok) throw r.status; return r.json(); }),
-    fetch(api + '/pulls?state=open&per_page=100').then(function (r) { return r.ok ? r.json() : []; })
+    fetch(api + '/pulls?state=open&per_page=100').then(function (r) { return r.ok ? r.json() : []; }),
+    fetch(api + '/git/matching-refs/heads/correction/').then(function (r) { return r.ok ? r.json() : []; })
   ]).then(function (got) {
+    got[2].forEach(function (b) { branches[b.ref.replace('refs/heads/', '')] = true; });
     var items = got[0].filter(function (i) { return !i.pull_request; }).map(parse).filter(Boolean), pulls = {};
     got[1].forEach(function (p) { pulls[p.head.ref] = p.html_url; });
     state.textContent = items.length + (items.length === 1 ? ' suggestion is' : ' suggestions are') + ' waiting.';
