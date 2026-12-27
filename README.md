@@ -1,6 +1,6 @@
 # Vectors in Translation
 
-Articles by David M. Berry in vector translation, each shown beside the English, paragraph by paragraph, with its terms, its corrections and the questions that translating raised about the English.
+Articles by David M. Berry in vector translation, each shown beside the English, paragraph by paragraph, with its concepts, its corrections and the questions that translating raised about the English.
 
 Site: https://vector-humanities.github.io/vectors-in-translation/
 
@@ -25,7 +25,7 @@ Accepted corrections are applied to the working text and appear here with the ne
 
 ## Texts
 
-- "Vector Theory: Epistemology, Political Economy, and Probabilistic Computation", *Philosophy & Technology* 39, article 149, 2026, https://doi.org/10.1007/s13347-026-01162-w. Norwegian Bokmål and French, with the terms of five more languages.
+- "Vector Theory: Epistemology, Political Economy, and Probabilistic Computation", *Philosophy & Technology* 39, article 149, 2026, https://doi.org/10.1007/s13347-026-01162-w. Norwegian Bokmål and French, with the concepts of five more languages.
 - "Synthetic media and computational capitalism", *AI & Society* 40, 2025. In preparation.
 
 The articles and their translations are licensed CC BY 4.0.

@@ -1,0 +1,67 @@
+[
+ {
+  "term": "manifold",
+  "at": "0.2",
+  "text": "the high-dimensional geometric sub-space formed by the model’s learned representations"
+ },
+ {
+  "term": "cosine similarity",
+  "at": "0.4",
+  "text": "a measure of how closely two vectors point in the same direction"
+ },
+ {
+  "term": "embedding",
+  "at": "1.2",
+  "text": "a system that maps words to vector positions encoding their semantic relationships"
+ },
+ {
+  "term": "vector space",
+  "at": "0.2",
+  "text": "a form of mathematical materiality, a materiality of relation rather than substance"
+ },
+ {
+  "term": "vector medium",
+  "at": "2.12",
+  "text": "a matrix of floating-point numbers … whose individual values are meaningless and whose collective behaviour cannot be easily understood from direct inspection"
+ },
+ {
+  "term": "vector theory",
+  "at": "0.5",
+  "text": "an attempt to take seriously the epistemological in terms of how the computational paradigm is becoming statistical and probabilistic, where it was once digital, symbolic"
+ },
+ {
+  "term": "grammatisation",
+  "at": "2.13",
+  "text": "the progressive inscription of human capacities into technical systems"
+ },
+ {
+  "term": "latent continuum",
+  "at": "1.9",
+  "text": "a useful term to describe the gaps between categories in vector space"
+ },
+ {
+  "term": "cognitive anaesthesia",
+  "at": "3.10",
+  "text": "a systematic smoothing of critical textual and intellectual engagement by computational systems whose operations seek frictionless output rather than a resistant materiality"
+ },
+ {
+  "term": "diffusion model",
+  "at": "1.10",
+  "text": "generates images by progressively reversing a noise process"
+ },
+ {
+  "term": "tacit dimension",
+  "at": "3.13",
+  "text": "the subsidiary awareness and embodied knowledge that cannot be fully articulated but that underwrites effective embodied practice"
+ },
+ {
+  "term": "vectoral power",
+  "at": "3.2",
+  "text": "the capacity to move information across space at speed"
+ },
+ {
+  "term": "formal subsumption",
+  "at": "3.5",
+  "text": "capital appropriates existing linguistic and cultural production, texts written for other purposes under other conditions, and feeds them into a training pipeline"
+ }
+]

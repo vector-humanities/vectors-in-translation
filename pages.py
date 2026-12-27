@@ -3,6 +3,8 @@ import ast, difflib, html, json, re, shutil
 from pathlib import Path
 from urllib.parse import quote
 
+import sentences
+
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'docs'
 REPO = 'https://github.com/vector-humanities/vectors-in-translation'  # placeholder: the repository is not yet created or named
@@ -17,18 +19,23 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
-def inline(s, tnote_marks=None):
-    """Markdown inline to HTML: bold, italic, note references."""
+def inline(s, tnote_marks=None, ids=None):
+    """Markdown inline to HTML: bold, italic, note references.
+    ids: a set shared over one page. The first call of each note found while it is given gets an id, so the note can link back."""
     s = esc(s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
     s = re.sub(r'\*(.+?)\*', r'<i>\1</i>', s)
 
     def ref(m):
         k = m.group(1)
+        anchor = ''
+        if ids is not None and k not in ids:
+            ids.add(k)
+            anchor = f' id="r-{k}"'
         if k.isdigit():
-            return f'<sup class="nr"><a href="#n{k}">{k}</a></sup>'
+            return f'<sup class="nr"{anchor}><a href="#n{k}">{k}</a></sup>'
         mark = (tnote_marks or {}).get(k, k)
-        return f'<sup class="nr tn"><a href="#t-{k}">{mark}</a></sup>'
+        return f'<sup class="nr tn"{anchor}><a href="#t-{k}">{mark}</a></sup>'
     return re.sub(r'\[\^([^\]]+)\]', ref, s)
 
 
@@ -38,6 +45,8 @@ def slug(s):
 
 def clean_target(t):
     t = re.sub(r'\([^)]*\)', '', t)
+    # a glossary cell may carry an instruction after the word: keep the word
+    t = re.split(r',\s*(?:first use|glossed|masculine|feminine|los |las )|;\s*(?:verb |"|«)|\s+only in\b', t)[0]
     t = t.replace('*', '').strip(' ,;')
     t = re.sub(r'^' + ARTICLE_WORDS, '', t, flags=re.I)
     return t.strip()
@@ -63,9 +72,12 @@ def patterns(gloss):
     return sorted(out, key=lambda p: -len(p[0]))
 
 
-def mark_terms(h, pats, side):
-    """Wrap the first occurrence of each term in a span, outside tags and outside earlier spans."""
+def mark_terms(h, pats, side, seen=None):
+    """Wrap the first occurrence of each term in a span, outside tags and outside earlier spans.
+    seen: terms already marked earlier in the same paragraph, which are not marked again."""
     for key, e, t in pats:
+        if seen is not None and key in seen:
+            continue
         rx = e if side == 'en' else t
         parts = re.split(r'(<span class="term".*?</span>|<sup.*?</sup>|<[^>]+>)', h)
         for i, part in enumerate(parts):
@@ -74,6 +86,8 @@ def mark_terms(h, pats, side):
             m = rx.search(part)
             if m:
                 parts[i] = part[:m.start()] + f'<span class="term" data-term="{esc(key)}" tabindex="0" role="button">{m.group(0)}</span>' + part[m.end():]
+                if seen is not None:
+                    seen.add(key)
                 break
         h = ''.join(parts)
     return h
@@ -84,7 +98,7 @@ def mark_phrase(h, phrase, n, context=None):
     p = esc(phrase)
     start = h.find(esc(context)) if context else 0
     if start < 0:
-        start = 0
+        return h, False
     i = h.find(p, start)
     if i < 0:
         return h, False
@@ -122,11 +136,11 @@ def downloads_menu(root):
     return f'<details class="dl"><summary>Download</summary><div class="dl-list">{out}</div></details>'
 
 
-def page(path, title, hero, main, root, desc='', small=False):
+def page(path, title, hero, main, root, desc='', small=False, nav_extra=''):
     """root: relative path from this page to the site root, ending in / or empty."""
     nav = f"""<nav class="nav-boxes" aria-label="Contents">
       <div class="box"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a></div>
-      <div class="box"><a href="{root}vector-theory/terms.html">Terms</a><a href="{root}vector-theory/queries.html">Queries</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button></div>
+      <div class="box"><a href="{root}vector-theory/concepts.html">Concepts</a><a href="{root}vector-theory/queries.html">Queries</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>{nav_extra}</div>
     </nav>"""
     doc = f"""<!doctype html>
 <html lang="en">
@@ -173,9 +187,17 @@ def langs_nav(art, current, root):
         cur = ' aria-current="true"' if t['lang'] == current else ''
         items.append(f'<a href="{root}vector-theory/{t["lang"]}/" data-keep-hash{cur} lang="{t["lang"]}">{esc(t["name"])}</a>')
     for t in art['terms_only']:
-        items.append(f'<a class="soon" href="{root}vector-theory/terms.html" lang="{t["lang"]}">{esc(t["name"])}, terms</a>')
+        items.append(f'<a class="soon" href="{root}vector-theory/concepts.html" lang="{t["lang"]}">{esc(t["name"])}, concepts</a>')
     items.append('<span class="soon" lang="tr">Türkçe, in preparation</span>')
     return '<nav class="langs" aria-label="Language">' + ''.join(items) + '</nav>'
+
+
+TYPE_BUTTONS = (
+    '<button type="button" data-type="size" data-step="-1" aria-label="Smaller text" title="Smaller text"><span class="a-small">A</span></button>'
+    '<button type="button" data-type="size" data-step="1" aria-label="Larger text" title="Larger text"><span class="a-large">A</span></button>'
+    '<button type="button" data-type="lead" data-step="-1" aria-label="Closer lines" title="Closer lines"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7h14M3 10h14M3 13h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>'
+    '<button type="button" data-type="lead" data-step="1" aria-label="Wider lines" title="Wider lines"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 4h14M3 10h14M3 16h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>'
+    '<button type="button" data-type="reset" aria-label="Reset text" title="Reset text"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1M4 3.5v3h3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
 
 
 # ---------------------------------------------------------------- reading page
@@ -192,6 +214,7 @@ def reading(slug_, art, t, d, queries, terms_index):
                 en_pats.append((g['source'], re.compile(r'(?<!\w)' + re.escape(g['source']) + r'(?:s|es)?(?!\w)', re.I), None))
     en_pats.sort(key=lambda p: -len(p[0]))
     tmarks = {n['k']: chr(97 + i) for i, n in enumerate(text['tnotes'])}
+    ref_ids = set()
     by_at = {}
     for q in queries:
         by_at.setdefault(q['at'], []).append(q)
@@ -221,15 +244,32 @@ def reading(slug_, art, t, d, queries, terms_index):
             tag = 'h2' if k == 'title' else 'h3'
             where = '' if k == 'title' else f'<a class="pid" href="#{hid}">§ {pid}</a>'
             rows.append(f'<div class="par head {k}" id="{hid}"><div class="where">{where}</div>'
-                        f'<{tag} class="en">{inline(strip(r["en"]))}</{tag}><{tag} lang="{lang}">{inline(strip(r["tr"]), tmarks)}</{tag}></div>')
+                        f'<{tag} class="en">{inline(strip(r["en"]))}</{tag}><{tag} lang="{lang}">{inline(strip(r["tr"]), tmarks, ref_ids)}</{tag}></div>')
             continue
-        en = inline(re.sub(r'^Keywords ', '**Keywords** ', r['en']))
-        tr = inline(r['tr'], tmarks)
-        for q in by_at.get(pid, []):
-            en, ok = mark_phrase(en, q['phrase'], q['n'], q.get('context'))
-            if not ok:
-                print('  query not placed', q['n'], pid)
-        en, tr = mark_terms(en, en_pats, 'en'), mark_terms(tr, pats, 'tr')
+        if k == 'keywords':
+            en = mark_terms(inline(re.sub(r'^Keywords ', '**Keywords** ', r['en'])), en_pats, 'en')
+            tr = mark_terms(inline(r['tr'], tmarks, ref_ids), pats, 'tr')
+        else:
+            # sentence by sentence, so that a sentence and its counterpart can be shown together
+            se, st = sentences.split(r['en']), sentences.split(r['tr'])
+            ge, gt = {}, {}
+            for g, (ie, it) in enumerate(sentences.pair(se, st)):
+                ge.update({i: g for i in ie})
+                gt.update({i: g for i in it})
+            placed, seen_e, seen_t, en, tr = set(), set(), set(), '', ''
+            for i, sen in enumerate(se):
+                h = inline(sen)
+                for q in by_at.get(pid, []):
+                    if q['n'] not in placed:
+                        h, ok = mark_phrase(h, q['phrase'], q['n'], q.get('context'))
+                        if ok:
+                            placed.add(q['n'])
+                en += f'<span class="s" data-g="{ge[i]}">{mark_terms(h, en_pats, "en", seen_e)}</span>'
+            for i, sen in enumerate(st):
+                tr += f'<span class="s" data-g="{gt[i]}">{mark_terms(inline(sen, tmarks, ref_ids), pats, "tr", seen_t)}</span>'
+            for q in by_at.get(pid, []):
+                if q['n'] not in placed:
+                    print('  query not placed', q['n'], pid)
         lit = f'<div class="lit" lang="{lang}"><p class="label">Literal</p><p>{inline(re.sub(r"\[\^[^\]]+\]", "", r["lit"]))}</p></div>' if r.get('lit') else ''
         rows.append(f'<div class="par" id="{pid}">{margin(pid, r)}<p class="en">{en}</p>'
                     f'<div class="tr" lang="{lang}"><p>{tr}</p>{lit}{answer_notes(pid)}</div></div>')
@@ -239,29 +279,32 @@ def reading(slug_, art, t, d, queries, terms_index):
         en = inline(n['en'])
         for q in by_at.get('N' + n['n'], []):
             en, _ = mark_phrase(en, q['phrase'], q['n'], q.get('context'))
-        notes.append(f'<div class="par note-row" id="n{n["n"]}"><div class="where"><a class="pid" href="#n{n["n"]}">Note {n["n"]}</a></div>'
-                     f'<p class="en">{en}</p><div class="tr" lang="{lang}"><p>{inline(n["tr"] or "", tmarks)}</p>{answer_notes("N" + n["n"])}</div></div>')
+        notes.append(f'<div class="par note-row" id="n{n["n"]}"><div class="where"><a class="pid" href="#r-{n["n"]}" title="Back to the text">Note {n["n"]} <span aria-hidden="true">↑</span></a></div>'
+                     f'<p class="en">{en}</p><div class="tr" lang="{lang}"><p>{inline(n["tr"] or "", tmarks, ref_ids)}</p>{answer_notes("N" + n["n"])}</div></div>')
     notes.append('</section>')
     if text['tnotes']:
         notes.append('<section aria-labelledby="tn-head"><div class="section-bar"><h2 id="tn-head">Translator’s notes</h2></div>')
         for n in text['tnotes']:
-            notes.append(f'<div class="par note-row" id="t-{n["k"]}"><div class="where"><a class="pid" href="#t-{n["k"]}">Note {tmarks[n["k"]]}</a></div>'
+            notes.append(f'<div class="par note-row" id="t-{n["k"]}"><div class="where"><a class="pid" href="#r-{n["k"]}" title="Back to the text">Note {tmarks[n["k"]]} <span aria-hidden="true">↑</span></a></div>'
                          f'<p class="en"></p><div class="tr" lang="{lang}"><p>{inline(n["text"], tmarks)}</p></div></div>')
         notes.append('</section>')
 
     pdf = t.get('pdf_name')
     links = (f'<a href="{quote(pdf)}">PDF</a>' if pdf else '') + '<a href="corrections.html">Corrections</a>'
+    settings = f'''<details class="settings"><summary aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></summary><div class="settings-panel"><p class="label">Settings</p><label><input type="checkbox" data-show="sent"> Match sentences</label><p class="facts">Select a sentence in either language to mark it and its counterpart.</p><label><input type="checkbox" data-show="lit"> Literal version</label><p class="facts">The close, word-for-word version made before the translation, shown under each paragraph.</p><p class="label text-label">Text</p><div class="typeset" role="group" aria-label="Text size and line spacing">{TYPE_BUTTONS}</div></div></details>'''
     state = f"""<div class="state">
     <p class="facts">Preliminary translation, version {t['version']}, {t['date']}. Drafted and checked by AI agents. No {t['english_name']} speaker has read it yet.</p>
     <p class="links">{links}</p>
-    <div class="show"><label><input type="checkbox" data-show="en" checked> English</label><label><input type="checkbox" data-show="lit"> Literal</label><label><input type="checkbox" data-show="terms" checked> Terms</label></div>
+    <div class="show"><label><input type="checkbox" data-show="en" checked> English</label><label><input type="checkbox" data-show="terms" checked> Concepts</label></div>
   </div>"""
     hero = (f'<p class="chip">Vector translation, from English</p><h1 class="hero-head">{esc(art["title"])}</h1>'
             f'<p class="standfirst">{esc(art["subtitle"])}. {art["cite"]}. The English article beside the translation, paragraph by paragraph.</p>')
-    main = (langs_nav(art, lang, '../../') + state + '<div class="reading" id="reading">' + '\n'.join(rows) + '</div>' + '\n'.join(notes)
+    main = (langs_nav(art, lang, '../../') + state + '<div class="typebar" role="toolbar" aria-label="Text size, line spacing and sentence matching">' + TYPE_BUTTONS
+            + '<button type="button" data-toggle="sent" aria-pressed="false" aria-label="Match sentences" title="Match sentences"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 6h6M12 6h6M2 14h6M12 14h6M8 6c2 0 2 8 4 8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button></div>'
+            + '<div class="reading" id="reading">' + '\n'.join(rows) + '</div>' + '\n'.join(notes)
             + f'<script type="application/json" id="terms-data">{json.dumps(terms_index, ensure_ascii=False)}</script>')
     page(f'{slug_}/{lang}/index.html', f'{art["title"]}: {t["name"]}', hero, main, '../../',
-         f'{art["title"]} by David M. Berry, English beside the {t["english_name"]} vector translation.', small=True)
+         f'{art["title"]} by David M. Berry, English beside the {t["english_name"]} vector translation.', small=True, nav_extra=settings)
 
 
 # ---------------------------------------------------------------- terms
@@ -288,12 +331,12 @@ def terms_page(slug_, art, d):
             cells += f'<td lang="{lang}">{inline(g["target"])}{comp}</td>'
         body.append(f'<tr id="{slug(row["source"])}"><td>{esc(row["source"])}</td>{cells}</tr>')
     n_all = sum(1 for r in table.values() if all(l in r for l, _ in order))
-    hero = (f'<p class="chip">{esc(art["title"])}</p><h1 class="hero-head">Terms</h1>'
-            '<p class="standfirst">One row for each English term and one column for each language, with the alternatives that were considered and set aside.</p>')
-    main = (f'<p class="facts lead-facts">{len(table)} English terms across {len(order)} glossaries, {n_all} of them decided in every language. Each language’s terms were chosen from a corpus of published texts in that language. The evidence for each choice is in that language’s term file.</p>'
-            '<p class="filter"><label for="term-filter">Find a term</label> <input id="term-filter" type="search" autocomplete="off"></p>'
+    hero = (f'<p class="chip">{esc(art["title"])}</p><h1 class="hero-head">Concepts</h1>'
+            '<p class="standfirst">One row for each concept in the English and one column for each language, with the alternatives that were considered and set aside.</p>')
+    main = (f'<p class="facts lead-facts">{len(table)} concepts across {len(order)} glossaries, {n_all} of them decided in every language. Each language’s words were chosen from a corpus of published texts in that language. The evidence for each choice is in that language’s glossary file.</p>'
+            '<p class="filter"><label for="term-filter">Find a concept</label> <input id="term-filter" type="search" autocomplete="off"></p>'
             f'<div class="table-wrap"><table class="terms"><thead>{head}</thead><tbody>{"".join(body)}</tbody></table></div>')
-    page(f'{slug_}/terms.html', f'{art["title"]}: terms', hero, main, '../', 'Terms of the translations, language by language.', small=True)
+    page(f'{slug_}/concepts.html', f'{art["title"]}: concepts', hero, main, '../', 'Concepts of the article in each language.', small=True)
     return index
 
 
@@ -393,22 +436,22 @@ def article_page(slug_, art, counts):
         entries.append(f'<div class="item"><h3 lang="{t["lang"]}"><a href="{t["lang"]}/">{esc(t["name"])}</a></h3><div><p>Preliminary translation, version {t["version"]}, {t["date"]}. Drafted and checked by AI agents, {c} corrections in {r} rounds. No {t["english_name"]} speaker has read it yet.</p>'
                        f'<p class="links"><a href="{t["lang"]}/">Read beside the English</a><a href="{t["lang"]}/corrections.html">Corrections</a></p></div></div>')
     for t in art['terms_only']:
-        entries.append(f'<div class="item"><h3 lang="{t["lang"]}">{esc(t["name"])}</h3><div><p>Terms decided. The text is not yet on this site.</p><p class="links"><a href="terms.html">Terms</a></p></div></div>')
+        entries.append(f'<div class="item"><h3 lang="{t["lang"]}">{esc(t["name"])}</h3><div><p>Concepts decided. The text is not yet on this site.</p><p class="links"><a href="concepts.html">Concepts</a></p></div></div>')
     entries.append('<div class="item"><h3 lang="tr">Türkçe</h3><div><p>In preparation.</p></div></div>')
     hero = (f'<p class="chip">Vector translation, from English</p><h1 class="hero-head">{esc(art["title"])}</h1>'
             f'<p class="standfirst">{esc(art["subtitle"])}. {art["cite"]}, <a href="{art["doi"]}">published text</a>, CC BY 4.0.</p>')
     main = ('<section><div class="section-bar"><h2>Languages</h2></div>' + '\n'.join(entries) + '</section>'
             '<section><div class="section-bar"><h2>Across the languages</h2></div>'
-            '<div class="item"><h3><a href="terms.html">Terms</a></h3><div><p>Each English term with its rendering in every language and the alternatives set aside.</p></div></div>'
+            '<div class="item"><h3><a href="concepts.html">Concepts</a></h3><div><p>Each concept of the English with its rendering in every language and the alternatives set aside.</p></div></div>'
             '<div class="item"><h3><a href="queries.html">Queries on the English</a></h3><div><p>Places where translating showed the published English could be read in more than one way, with the author’s answers.</p></div></div></section>')
     page(f'{slug_}/index.html', art['title'], hero, main, '../', f'{art["title"]} in translation.')
 
 
 def front_page(arts):
     hero = ('<p class="chip">Vector Humanities</p><h1 class="hero-head">Vectors in Translation</h1>'
-            '<p class="standfirst">Two articles by David M. Berry translated from English by vector translation, each shown beside the English with its terms, its corrections and the questions the translating raised.</p>')
+            '<p class="standfirst">Two articles by David M. Berry translated from English by vector translation, each shown beside the English with its concepts, its corrections and the questions the translating raised.</p>')
     main = ('<section><div class="section-bar"><h2>Articles</h2></div>'
-            '<div class="item"><h3><a href="vector-theory/">Vector Theory</a></h3><div><p>Epistemology, Political Economy, and Probabilistic Computation. <i>Philosophy &amp; Technology</i> 39, 2026. Norwegian and French on this site, five more languages with their terms decided.</p><p class="links"><a href="vector-theory/nb/" lang="nb">Norsk bokmål</a><a href="vector-theory/fr/" lang="fr">Français</a><a href="vector-theory/terms.html">Terms</a><a href="vector-theory/queries.html">Queries</a></p></div></div>'
+            '<div class="item"><h3><a href="vector-theory/">Vector Theory</a></h3><div><p>Epistemology, Political Economy, and Probabilistic Computation. <i>Philosophy &amp; Technology</i> 39, 2026. Norwegian and French on this site, five more languages with their concepts decided.</p><p class="links"><a href="vector-theory/nb/" lang="nb">Norsk bokmål</a><a href="vector-theory/fr/" lang="fr">Français</a><a href="vector-theory/concepts.html">Concepts</a><a href="vector-theory/queries.html">Queries</a></p></div></div>'
             '<div class="item"><h3>Synthetic media and computational capitalism</h3><div><p><i>AI &amp; Society</i> 40, 2025. In preparation in seven languages.</p></div></div></section>')
     page('index.html', 'Vectors in Translation', hero, main, '', 'Articles by David M. Berry in vector translation.')
     page('synthetic-media/index.html', 'Synthetic media and computational capitalism',
@@ -453,6 +496,16 @@ def write(articles, data, private):
         queries = json.loads((HERE / 'queries' / f'{slug_}.json').read_text(encoding='utf-8'))
         copy_public(slug_, art, private)
         index = terms_page(slug_, art, d)
+        gl = HERE / 'glosses' / f'{slug_}.json'
+        rows_en = {r['id']: r['en'] for r in next(iter(d['texts'].values()))['rows']}
+        glosses = {}
+        for x in (json.loads(gl.read_text(encoding='utf-8')) if gl.exists() else []):
+            # a gloss is the article's own words: refuse one that is not found in the paragraph it names
+            if all(part in rows_en.get(x['at'], '') for part in x['text'].split(' … ')):
+                glosses[x['term'].lower()] = {'text': x['text'], 'at': x['at']}
+            else:
+                print('  gloss not verbatim, left out:', x['term'])
+        index = {k: {'langs': v, 'gloss': glosses.get(k.lower())} for k, v in index.items()}
         counts = {}
         for t in art['texts']:
             reading(slug_, art, t, d, queries, index)
