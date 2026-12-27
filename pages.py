@@ -183,7 +183,7 @@ def page(path, title, hero, main, root, desc='', small=False, nav_extra=''):
 </main>
 <footer class="site-footer wrap">
   <p>Vectors in Translation. Translations made by vector translation, a <a href="{VH}">Vector Humanities</a> method. Articles by <a href="https://github.com/dmberry">David M. Berry</a>, University of Sussex.</p>
-  <p>Texts CC BY 4.0. <a href="{REPO}">Source on GitHub</a></p>
+  <p>Texts CC BY 4.0. <a href="{root}suggestions.html">Suggestions from readers</a>, <a href="{REPO}">source on GitHub</a></p>
 </footer>
 <script src="{root}assets/site.js?v={stamp()}"></script>
 </body>
@@ -247,7 +247,7 @@ def reading(slug_, art, t, d, queries, terms_index):
         page_ = f'<p>Page {r["page"]} of the article</p>' if r.get('page') else ''
         return (f'<details class="num pop"><summary class="pid" title="Share or correct this paragraph">{pid}</summary><div class="menu">{page_}'
                 f'<div class="share-items"></div>'
-                f'<a class="hr" href="{edit}">Suggest a correction</a><a href="{comment}">Comment</a></div></details>')
+                f'<button type="button" class="hr" data-suggest>Suggest a correction</button><a href="{comment}">Comment</a></div></details>')
 
     rows = [f'<div class="par head cols"><div></div><div class="cols-head en">English, as published</div><div class="cols-head">{esc(t["name"])}</div></div>']
     for r in text['rows']:
@@ -285,7 +285,7 @@ def reading(slug_, art, t, d, queries, terms_index):
                 if q['n'] not in placed:
                     print('  query not placed', q['n'], pid)
         lit = f'<div class="lit" lang="{lang}"><p class="label">Literal</p><p>{inline(re.sub(r"\[\^[^\]]+\]", "", r["lit"]))}</p></div>' if r.get('lit') else ''
-        rows.append(f'<div class="par" id="{pid}">{margin(pid, r)}<p class="en">{en}</p>'
+        rows.append(f'<div class="par" id="{pid}" data-file="{esc(r["file"])}" data-line="{r["line"]}">{margin(pid, r)}<p class="en">{en}</p>'
                     f'<div class="tr" lang="{lang}"><p>{tr}</p>{lit}{answer_notes(pid)}</div></div>')
 
     notes = ['<section aria-labelledby="notes-head"><div class="section-bar"><h2 id="notes-head">Notes</h2></div>']
@@ -327,7 +327,7 @@ def reading(slug_, art, t, d, queries, terms_index):
     rail = ('<aside class="rail" aria-label="Concept">'
             '<div class="box empty" id="concept-box" aria-live="polite"><p class="hint">Select an underlined word to see the concept here.</p></div></aside>')
     main = (title + bar + '<div class="layout"><div class="text">'
-            + f'<div class="reading" id="reading" data-version="{t["version"]}" data-lang-name="{esc(t["name"])}" data-english-name="{esc(t["english_name"])}" data-cite="{esc(art["cite_plain"])}" data-title="{esc(art["title"])}">' + '\n'.join(rows) + '</div>' + '\n'.join(notes)
+            + f'<div class="reading" id="reading" data-version="{t["version"]}" data-lang-name="{esc(t["name"])}" data-english-name="{esc(t["english_name"])}" data-cite="{esc(art["cite_plain"])}" data-title="{esc(art["title"])}" data-repo="{REPO}" data-slug="{slug_}" data-lang="{lang}" data-code="{code}">' + '\n'.join(rows) + '</div>' + '\n'.join(notes)
             + '</div>' + rail + '</div>'
             + f'<script type="application/json" id="terms-data">{json.dumps(terms_index, ensure_ascii=False)}</script>')
     page(f'{slug_}/{lang}/index.html', f'{art["title"]}: {t["name"]}', None, main, '../../',
@@ -489,6 +489,17 @@ def front_page(arts):
     page('index.html', 'Vectors in Translation', hero, main, '', 'Articles by David M. Berry in vector translation.')
 
 
+def review_page(arts):
+    """Suggestions from readers, read from the repository's open issues when the page is opened."""
+    index = [{'slug': s_, 'title': a['title'], 'code': a['code'], 'texts': [{'lang': t['lang'], 'name': t['name']} for t in a['texts']]} for s_, a in arts.items()]
+    hero = ('<p class="chip">Vectors in Translation</p><h1 class="hero-head">Suggestions from readers</h1>'
+            '<p class="standfirst">Corrections that readers have sent from the reading pages, listed by translation. Each one is an issue in the repository, and a pull request that makes the change.</p>')
+    main = ('<p class="open" id="review-state" aria-live="polite">Reading the open suggestions from GitHub.</p><div id="review"></div>'
+            f'<script type="application/json" id="review-data">{json.dumps({"repo": REPO, "articles": index}, ensure_ascii=False)}</script>'
+            f'<script src="assets/review.js?v={stamp()}"></script>')
+    page('suggestions.html', 'Suggestions from readers', hero, main, '', 'Corrections sent by readers.', small=True)
+
+
 def copy_public(slug_, art, private):
     """The files a reader may edit or download, under the same names as in the private folders."""
     dst = OUT / slug_ / 'en'
@@ -530,7 +541,7 @@ def write(articles, data, private):
         shutil.rmtree(OUT)
     (OUT / 'assets').mkdir(parents=True)
     (OUT / '.nojekyll').write_text('')
-    for f in ('page.css', 'site.js'):
+    for f in ('page.css', 'site.js', 'review.js'):
         shutil.copy(HERE / 'assets' / f, OUT / 'assets' / f)
     global CURRENT
     for slug_, art in articles.items():
@@ -558,3 +569,4 @@ def write(articles, data, private):
         print(slug_, 'corrections', counts)
     CURRENT = 'vector-theory'
     front_page(articles)
+    review_page(articles)

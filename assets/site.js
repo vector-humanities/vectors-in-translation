@@ -140,6 +140,89 @@
     }
     window.addEventListener('hashchange', openLink);
 
+    // suggest a correction: the paragraph opens for editing in the bar. Sending makes an issue on GitHub,
+    // which a workflow in the repository turns into a pull request on that paragraph's line.
+    function tokens(x) { return x.match(/\s+|[^\s]+/g) || []; }
+    function showDiff(a, b, into) {
+      var A = tokens(a), B = tokens(b), n = A.length, m = B.length, i, j, L = [];
+      for (i = 0; i <= n; i++) L[i] = new Uint16Array(m + 1);
+      for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+      into.textContent = '';
+      var changed = false, tail = '';
+      function same(t) { tail += t; }
+      function flush(last) {
+        if (!tail) return;
+        var t = tail; tail = '';
+        if (t.length > 90) t = (changed ? t.slice(0, 40) : '') + ' … ' + (last ? '' : t.slice(-40));
+        into.appendChild(document.createTextNode(t));
+      }
+      function add(tag, t) { flush(false); changed = true; var e = document.createElement(tag); e.textContent = t; into.appendChild(e); }
+      i = 0; j = 0;
+      while (i < n && j < m) { if (A[i] === B[j]) { same(A[i]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) add('del', A[i++]); else add('ins', B[j++]); }
+      while (i < n) add('del', A[i++]);
+      while (j < m) add('ins', B[j++]);
+      if (changed) flush(true); else into.textContent = 'Nothing is changed yet.';
+      return changed;
+    }
+    function suggest(par) {
+      var file = par.getAttribute('data-file'), line = Number(par.getAttribute('data-line'));
+      var slug = reading.getAttribute('data-slug'), lang = reading.getAttribute('data-lang'), repo = reading.getAttribute('data-repo');
+      var gid = reading.getAttribute('data-code') + '-' + lang + '-' + par.id;
+      var box = document.createElement('div'); box.className = 'suggestbox';
+      function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+      box.appendChild(el('p', 'label', 'Suggest a correction, paragraph ' + par.id + ', ' + reading.getAttribute('data-lang-name') + ', version ' + reading.getAttribute('data-version')));
+      var state = el('p', 'said', 'Fetching the paragraph.'); state.setAttribute('aria-live', 'polite');
+      box.appendChild(state);
+      place(box);
+      holder.classList.add('tall');
+      fetch('translation/' + encodeURIComponent(file)).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (text) {
+        var raw = text.split('\n')[line - 1] || '';
+        var pm = raw.match(/^(?:> )?(?:\[[ASD]\d*\.\d+\]\s*)?(?:\[p\. \d+\]\s*)?/), prefix = pm ? pm[0] : '', old = raw.slice(prefix.length);
+        var grid = el('div', 'suggest-grid'), left = el('div'), right = el('div');
+        var l1 = el('label', '', 'Your wording (edit the text)'); l1.htmlFor = 'sg-text';
+        var ta = el('textarea'); ta.id = 'sg-text'; ta.value = old; ta.lang = lang; ta.rows = 6; ta.spellcheck = true;
+        var hint = el('p', 'said', 'Marks such as [^21] and [p. 18] are note calls and page numbers. Leave them where they are.');
+        left.appendChild(l1); left.appendChild(ta); left.appendChild(hint);
+        var l2 = el('label', '', 'Why (optional)'); l2.htmlFor = 'sg-why';
+        var why = el('input'); why.id = 'sg-why'; why.type = 'text';
+        var l3 = el('label', '', 'Your name, as you want it credited (optional)'); l3.htmlFor = 'sg-name';
+        var name = el('input'); name.id = 'sg-name'; name.type = 'text'; name.autocomplete = 'name';
+        var l4 = el('p', 'label small', 'What changes'), diff = el('p', 'diff'); diff.lang = lang;
+        right.appendChild(l2); right.appendChild(why); right.appendChild(l3); right.appendChild(name); right.appendChild(l4); right.appendChild(diff);
+        grid.appendChild(left); grid.appendChild(right); box.insertBefore(grid, state);
+        var acts = el('div', 'acts'), send = el('button', 'go', 'Send through GitHub'), copy = el('button', '', 'Copy, to send another way');
+        send.type = 'button'; copy.type = 'button';
+        acts.appendChild(send); acts.appendChild(copy); box.insertBefore(acts, state);
+        state.textContent = 'Sending opens GitHub with everything filled in. A GitHub account is needed for that step.';
+        function clean(v) { return v.replace(/\s*\n\s*/g, ' ').trim(); }
+        function refresh() { return showDiff(old, clean(ta.value), diff); }
+        ta.addEventListener('input', refresh); refresh();
+        function body() {
+          return '<!-- correction v1 -->\n**Correction to a translation**, sent from the reading page. Please leave the lines below as they are.\n\n' +
+            '- article: ' + slug + '\n- language: ' + lang + '\n- paragraph: ' + par.id + '\n- version: ' + reading.getAttribute('data-version') + '\n' +
+            '- file: docs/' + slug + '/' + lang + '/translation/' + file + '\n- line: ' + line + '\n- current-starts: ' + raw.slice(0, 60) + '\n\n' +
+            '**Suggested wording**\n\n~~~\n' + prefix + clean(ta.value) + '\n~~~\n\n**Why**\n\n' + (clean(why.value) || 'No reason given.') + '\n\n**Credit**\n\n' + (clean(name.value) || 'No name given.') + '\n';
+        }
+        function need() { if (refresh()) return true; state.textContent = 'Change the wording first.'; ta.focus(); return false; }
+        send.addEventListener('click', function () {
+          if (!need()) return;
+          var base = repo + '/issues/new?title=' + encodeURIComponent('Correction: ' + gid), url = base + '&body=' + encodeURIComponent(body());
+          if (url.length > 7000 && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(body()).then(function () { state.textContent = 'This paragraph is too long for a link, so the suggestion has been copied. Paste it into the box on the GitHub page that has opened.'; window.open(base, '_blank', 'noopener'); });
+          } else { window.open(url, '_blank', 'noopener'); state.textContent = 'GitHub has opened in a new tab. Choose "Create" there to send it.'; }
+        });
+        copy.addEventListener('click', function () {
+          if (!need()) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('Correction: ' + gid + '\n\n' + body()).then(function () { state.textContent = 'Copied. It can be pasted into an email or a message.'; });
+        });
+        ta.focus();
+      }).catch(function () { state.textContent = 'The paragraph could not be fetched. Try again in a moment.'; });
+    }
+    reading.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-suggest]');
+      if (b) { b.closest('details').open = false; suggest(b.closest('.par')); }
+    });
+
     // text size and line spacing, kept between visits
     var type = { size: 16, lead: 1.5 }, limits = { size: [13, 24, 1] }, leads = [1, 1.5, 2];
     try { var saved = JSON.parse(localStorage.getItem('tr-type') || 'null'); if (saved) type = saved; } catch (e) {}
@@ -167,8 +250,9 @@
     // the box in the rail, where a concept or a share opens
     var holder = document.getElementById('concept-box');
     function emptyBox() {
-      holder.querySelectorAll('.termbox, .sharebox, .close').forEach(function (x) { x.remove(); });
+      holder.querySelectorAll('.termbox, .sharebox, .suggestbox, .close').forEach(function (x) { x.remove(); });
       holder.classList.add('empty');
+      holder.classList.remove('tall');
     }
     function place(box) {
       emptyBox();
@@ -181,7 +265,7 @@
     }
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !holder.classList.contains('empty')) { emptyBox(); document.querySelectorAll('.term.on').forEach(function (t) { t.classList.remove('on'); }); }
+      if (e.key === 'Escape' && !holder.classList.contains('empty') && !holder.querySelector('.suggestbox')) { emptyBox(); document.querySelectorAll('.term.on').forEach(function (t) { t.classList.remove('on'); }); }
     });
 
     // a term, in every language

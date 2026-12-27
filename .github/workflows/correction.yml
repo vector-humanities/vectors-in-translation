@@ -1,0 +1,51 @@
+name: Correction to pull request
+
+# A reader's suggestion arrives as an issue whose title begins "Correction: ".
+# This turns it into a pull request that changes the one line it names.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  make:
+    if: startsWith(github.event.issue.title, 'Correction: ')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply the suggestion to its line
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: python3 tools/correction.py
+
+      - name: Open the pull request
+        if: steps.apply.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "correction/$ISSUE_NUMBER"
+          git add docs
+          git commit -F _correction/commit.txt
+          git push origin "correction/$ISSUE_NUMBER"
+          gh pr create --base main --head "correction/$ISSUE_NUMBER" --title "$(cat _correction/title.txt)" --body-file _correction/pr.txt
+          gh issue edit "$ISSUE_NUMBER" --add-label correction || true
+
+      - name: Say why there is no pull request
+        if: steps.apply.outputs.ok != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body-file _correction/problem.txt
+          gh issue edit "$ISSUE_NUMBER" --add-label correction || true

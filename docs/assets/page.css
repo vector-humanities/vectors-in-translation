@@ -334,3 +334,34 @@ ins { text-decoration: none; background: color-mix(in srgb, var(--solid-front) 1
 .match-sent .s:hover { background: color-mix(in srgb, var(--solid-front) 9%, transparent); }
 .match-sent .s.on, .s.on { background: color-mix(in srgb, var(--solid-front) 20%, transparent); }
 .s.on .term.on, .term.on { background: color-mix(in srgb, var(--chip) 70%, var(--bg)); }
+
+/* suggesting a correction, in the bar at the foot of the window */
+.menu button.hr { border-top: 1px solid var(--rule); margin-top: 4px; padding-top: 8px; }
+.box.tall { max-height: 64vh; }
+.suggestbox .label { margin: 0 0 8px; padding-right: 26px; }
+.suggestbox .label.small { margin: 8px 0 2px; }
+.suggest-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; }
+.suggestbox label { display: block; font: 600 12.5px var(--sans); color: var(--ink); margin: 0 0 4px; }
+.suggestbox textarea, .suggestbox input { width: 100%; background: var(--bg); border: 1px solid var(--ink); border-radius: 3px; padding: 7px 10px; color: var(--text); font: 15px/1.5 var(--serif); margin: 0 0 8px; }
+.suggestbox textarea { resize: vertical; min-height: 120px; display: block; }
+.suggestbox .diff { margin: 0; font: 15px/1.5 var(--serif); }
+.suggestbox .acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 0; }
+.suggestbox .acts button, .review .do a, .review .do button { font: 600 13.5px var(--sans); border: 1px solid var(--ink); border-radius: 3px; padding: 5px 12px; color: var(--ink); background: var(--bg); cursor: pointer; text-decoration: none; text-align: center; }
+.suggestbox .acts .go, .review .do .go { background: var(--ink); color: var(--bg); }
+.suggestbox .said { margin: 6px 0 0; font: 500 13px/1.45 var(--sans); color: var(--grey); }
+@media (max-width: 800px) { .suggest-grid { grid-template-columns: 1fr; } }
+
+/* the page of suggestions from readers */
+.review .tabs { display: flex; flex-wrap: wrap; gap: 4px 20px; font: 600 14px var(--sans); border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-top: 8px; }
+.review .tabs button { background: none; border: 0; padding: 0 0 3px; font: inherit; color: var(--grey); cursor: pointer; }
+.review .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom: 2px solid var(--ink); }
+.review .tabs i { font-style: normal; font-weight: 500; margin-left: 4px; }
+.review h2 { font: 700 15px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 6px; margin: 30px 0 0; }
+.sug { display: grid; grid-template-columns: 160px minmax(0, 1fr) 190px; column-gap: 28px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.sug .id { font: 700 13px/1.5 var(--sans); color: var(--ink); }
+.sug .id span { display: block; font-weight: 500; color: var(--grey); }
+.sug p { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
+.sug .why { font: 500 13px/1.45 var(--sans); color: var(--grey); }
+.review .do { display: flex; flex-direction: column; gap: 6px; }
+.review .none { font: 500 14px var(--sans); color: var(--grey); margin: 14px 0; }
+@media (max-width: 800px) { .sug { grid-template-columns: 1fr; row-gap: 8px; } }

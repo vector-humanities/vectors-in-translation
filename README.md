@@ -8,14 +8,13 @@ The translations are preliminary. They were made with the [vector translation ki
 
 ## Correcting a translation
 
-Every paragraph on a reading page has two links.
+On a reading page, choose a paragraph's number, then **Suggest a correction**. The paragraph opens for editing at the foot of the window, with a place for the reason and for a name to credit. **Send through GitHub** opens an issue with everything filled in (a GitHub account is needed for that step).
 
-- **Edit** opens the paragraph's line in the translation file in GitHub's editor. Saving it makes a pull request.
-- **Comment** opens an issue with the paragraph's id and current wording filled in.
+A workflow in this repository (`.github/workflows/correction.yml`, `tools/correction.py`) turns each such issue into a pull request that changes the one line it names. It refuses anything that is not a translation file of this site, a paragraph that has changed since the suggestion was written, and a suggestion that alters the paragraph's note calls or page marks.
 
-The translation files are in `docs/<article>/<language>/translation/`, one paragraph to a line. The literal version is in `literal/` beside it. A paragraph's id has the form `vt-nb-3.2`: article, language, section and paragraph.
+Open suggestions are listed by translation at https://vector-humanities.github.io/vectors-in-translation/suggestions.html
 
-Accepted corrections are applied to the working text and appear here with the next version.
+The translation files are in `docs/<article>/<language>/translation/`, one paragraph to a line. The pages of the site are built from the working text, so an accepted correction is also applied there, and appears on the pages with the next version.
 
 ## What is here
 
