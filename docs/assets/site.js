@@ -8,7 +8,16 @@
     if (a) return a;
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
-  function label() { if (btn) btn.textContent = current() === 'dark' ? 'Light' : 'Dark'; }
+  // the switch shows a moon in light, a sun in dark
+  var MOON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  var SUN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>';
+  function label() {
+    if (!btn) return;
+    var dark = current() === 'dark';
+    btn.innerHTML = dark ? SUN : MOON;
+    btn.title = dark ? 'Switch to light' : 'Switch to dark';
+    btn.setAttribute('aria-label', btn.title);
+  }
   if (btn) {
     btn.addEventListener('click', function () {
       var next = current() === 'dark' ? 'light' : 'dark';
@@ -27,6 +36,25 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     document.querySelectorAll('details.pop[open]').forEach(function (d) { d.open = false; d.querySelector('summary').focus(); });
+  });
+
+  // settings: a dialog opened from the cog in the band
+  var dlg = document.getElementById('settings');
+  if (dlg && dlg.showModal) {
+    document.querySelectorAll('[data-settings]').forEach(function (b) { b.addEventListener('click', function () { marks(); dlg.showModal(); }); });
+    dlg.querySelectorAll('[data-settings-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  }
+  function marks() {
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === current() ? 'true' : 'false'); });
+  }
+  document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = b.getAttribute('data-theme-set');
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('vh-theme', next); } catch (e) {}
+      label(); marks();
+    });
   });
 
   // the language switch keeps the paragraph
@@ -113,7 +141,7 @@
       if (!barShare.open) return;
       var on = document.querySelector('.s.on'), par = on && on.closest('.par');
       if (!par) par = Array.prototype.slice.call(reading.querySelectorAll('.par[id]:not(.head)')).filter(function (x) { return x.getBoundingClientRect().bottom > 90; })[0];
-      if (par) barShare.querySelector('.what').textContent = shareItems(barShare.querySelector('.share-items'), par).what;
+      if (par) shareItems(barShare.querySelector('.share-items'), par);
     });
 
     function openLink() {
@@ -162,23 +190,41 @@
       if (changed) flush(true); else into.textContent = 'Nothing is changed yet.';
       return changed;
     }
-    function suggest(par) {
+    // where a sentence of the page lies in the paragraph's line of the file. The page's text has the paragraph id
+    // and the page marks taken out, so the line is walked with the same marks left out.
+    function locate(raw, o, n) {
+      var lead = raw.match(/^(?:> )?(?:\[[ASD]\d*\.\d+\]\s*)?/)[0], rest = raw.slice(lead.length), map = [], text = '', rx = /\[p\. \d+\]\s*/g, m, i = 0;
+      while ((m = rx.exec(rest))) { for (; i < m.index; i++) { map.push(lead.length + i); text += rest[i]; } i = m.index + m[0].length; }
+      for (; i < rest.length; i++) { map.push(lead.length + i); text += rest[i]; }
+      var skip = text.length - text.replace(/^\s+/, '').length;
+      return [map[skip + o], skip + o + n < map.length ? map[skip + o + n] : raw.length];
+    }
+    function suggest(par, sentence) {
       var file = par.getAttribute('data-file'), line = Number(par.getAttribute('data-line'));
       var slug = reading.getAttribute('data-slug'), lang = reading.getAttribute('data-lang'), repo = reading.getAttribute('data-repo');
       var gid = reading.getAttribute('data-code') + '-' + lang + '-' + par.id;
       var box = document.createElement('div'); box.className = 'suggestbox';
       function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-      box.appendChild(el('p', 'label', 'Suggest a correction, paragraph ' + par.id + ', ' + reading.getAttribute('data-lang-name') + ', version ' + reading.getAttribute('data-version')));
+      var marked = sentence ? Array.prototype.slice.call(par.querySelectorAll('.tr .s.on')) : [];
+      box.appendChild(el('p', 'label', 'Suggest a correction, ' + (marked.length ? 'sentence in paragraph ' : 'paragraph ') + par.id + ', ' + reading.getAttribute('data-lang-name') + ', version ' + reading.getAttribute('data-version')));
       var state = el('p', 'said', 'Fetching the paragraph.'); state.setAttribute('aria-live', 'polite');
       box.appendChild(state);
       place(box);
       holder.classList.add('tall');
       fetch('translation/' + encodeURIComponent(file)).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (text) {
         var raw = text.split('\n')[line - 1] || '';
-        var pm = raw.match(/^(?:> )?(?:\[[ASD]\d*\.\d+\]\s*)?(?:\[p\. \d+\]\s*)?/), prefix = pm ? pm[0] : '', old = raw.slice(prefix.length);
+        var pm = raw.match(/^(?:> )?(?:\[[ASD]\d*\.\d+\]\s*)?(?:\[p\. \d+\]\s*)?/), prefix = pm ? pm[0] : '', old = raw.slice(prefix.length), after = '';
+        if (marked.length) {
+          // only the marked sentence is edited. The rest of the line is kept as it is
+          var o = Number(marked[0].getAttribute('data-o')), last = marked[marked.length - 1];
+          var span = locate(raw, o, Number(last.getAttribute('data-o')) + Number(last.getAttribute('data-n')) - o);
+          var seg = raw.slice(span[0], span[1]), ws = seg.match(/\s*$/)[0];
+          prefix = raw.slice(0, span[0]); old = seg.slice(0, seg.length - ws.length); after = ws + raw.slice(span[1]);
+        }
         var grid = el('div', 'suggest-grid'), left = el('div'), right = el('div');
         var l1 = el('label', '', 'Your wording (edit the text)'); l1.htmlFor = 'sg-text';
-        var ta = el('textarea'); ta.id = 'sg-text'; ta.value = old; ta.lang = lang; ta.rows = 6; ta.spellcheck = true;
+        var ta = el('textarea'); ta.id = 'sg-text'; ta.value = old; ta.lang = lang; ta.rows = marked.length ? 3 : 6; ta.spellcheck = true;
+        if (marked.length) ta.style.minHeight = '70px';
         var hint = el('p', 'said', 'Marks such as [^21] and [p. 18] are note calls and page numbers. Leave them where they are.');
         left.appendChild(l1); left.appendChild(ta); left.appendChild(hint);
         var l2 = el('label', '', 'Why (optional)'); l2.htmlFor = 'sg-why';
@@ -199,7 +245,7 @@
           return '<!-- correction v1 -->\n**Correction to a translation**, sent from the reading page. Please leave the lines below as they are.\n\n' +
             '- article: ' + slug + '\n- language: ' + lang + '\n- paragraph: ' + par.id + '\n- version: ' + reading.getAttribute('data-version') + '\n' +
             '- file: docs/' + slug + '/' + lang + '/translation/' + file + '\n- line: ' + line + '\n- current-starts: ' + raw.slice(0, 60) + '\n\n' +
-            '**Suggested wording**\n\n~~~\n' + prefix + clean(ta.value) + '\n~~~\n\n**Why**\n\n' + (clean(why.value) || 'No reason given.') + '\n\n**Credit**\n\n' + (clean(name.value) || 'No name given.') + '\n';
+            '**Suggested wording**\n\n~~~\n' + prefix + clean(ta.value) + after + '\n~~~\n\n**Why**\n\n' + (clean(why.value) || 'No reason given.') + '\n\n**Credit**\n\n' + (clean(name.value) || 'No name given.') + '\n';
         }
         function need() { if (refresh()) return true; state.textContent = 'Change the wording first.'; ta.focus(); return false; }
         send.addEventListener('click', function () {
@@ -221,7 +267,7 @@
     if (barSuggest) barSuggest.addEventListener('click', function () {
       var on = document.querySelector('.s.on'), par = on && on.closest('.par');
       if (!par) par = Array.prototype.slice.call(reading.querySelectorAll('.par[data-file]')).filter(function (x) { return x.getBoundingClientRect().bottom > 90; })[0];
-      if (par) suggest(par);
+      if (par) suggest(par, !!on);
     });
     reading.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-suggest]');
@@ -335,6 +381,8 @@
       var was = sen.classList.contains('on'), g = sen.getAttribute('data-g');
       document.querySelectorAll('.s.on').forEach(function (x) { x.classList.remove('on'); });
       if (!was) sen.closest('.par').querySelectorAll('.s[data-g="' + g + '"]').forEach(function (x) { x.classList.add('on'); });
+      var sb = document.querySelector('[data-suggest-bar]');
+      if (sb) sb.classList.toggle('ready', !was);
     });
     openLink();
     reading.addEventListener('keydown', function (e) {

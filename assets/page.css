@@ -368,3 +368,24 @@ ins { text-decoration: none; background: color-mix(in srgb, var(--solid-front) 1
 .typeset .lead, .bar-type .lead { width: auto; min-width: 30px; padding: 0 6px; }
 .btn.ico .t { margin-left: 2px; }
 @media (max-width: 1280px) { .btn.ico .t { display: none; } }
+.btn.ico.ready { background: color-mix(in srgb, var(--solid-front) 20%, var(--bg)); }
+
+/* settings: a cog in the band, and a dialog */
+.band-nav .cog { display: flex; align-items: center; background: none; border: 0; color: #fff; padding: 6px 9px; cursor: pointer; border-radius: 3px; }
+.band-nav .cog:hover { background: rgba(255, 255, 255, .16); }
+.settings-dialog { width: min(440px, 92vw); border: 1px solid var(--ink); border-radius: 4px; padding: 0; background: var(--bg); color: var(--text); }
+.settings-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.sd-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px 10px; border-bottom: 2px solid var(--ink); }
+.sd-head h2 { margin: 0; font: 400 24px/1.1 var(--head); color: var(--ink); }
+.sd-close { background: none; border: 0; font: 500 22px/1 var(--sans); color: var(--grey); cursor: pointer; padding: 2px 6px; border-radius: 3px; }
+.sd-close:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.settings-dialog section { padding: 12px 18px 14px; border-bottom: 1px solid var(--rule); }
+.settings-dialog section:last-child { border-bottom: 0; }
+.settings-dialog h3 { margin: 0 0 8px; font: 700 11.5px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--ink); }
+.sd-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 600 14px var(--sans); color: var(--ink); }
+.sd-check { display: flex; align-items: center; gap: 8px; font: 600 14px var(--sans); color: var(--ink); cursor: pointer; }
+.settings-dialog .facts { margin: 6px 0 0; font-weight: 500 !important; }
+.settings-dialog .typeset { display: flex; }
+.themeset button { width: auto; padding: 0 12px; font: 600 13px var(--sans); }
+.theme-toggle { display: inline-flex; align-items: center; }
+.theme-toggle svg { display: block; }

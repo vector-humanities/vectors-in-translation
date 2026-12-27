@@ -152,7 +152,7 @@ def page(path, title, hero, main, root, desc='', small=False, nav_extra=''):
         # reading pages: a short band, so that the text starts near the top
         header = f"""<header class="band"><div class="wrap">
     <a class="home" href="{root}" aria-label="Vectors in Translation, front page">{mark_svg()}<span>Vectors in Translation</span></a>
-    <nav class="band-nav" aria-label="Contents"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a><a href="{root}{CURRENT}/concepts.html">Concepts</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button></nav>
+    <nav class="band-nav" aria-label="Contents"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a><a href="{root}{CURRENT}/concepts.html">Concepts</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>{nav_extra}</nav>
   </div></header>"""
     else:
         header = f"""<header class="hero tr{' small' if small else ''}">
@@ -289,8 +289,10 @@ def reading(slug_, art, t, d, queries, terms_index):
                         if ok:
                             placed.add(q['n'])
                 en += f'<span class="s" data-g="{ge[i]}" data-i="{i}">{mark_terms(h, en_pats, "en", seen_e)}</span>'
+            at = 0  # where each sentence starts in the paragraph's text, so that one sentence can be opened for correction
             for i, sen in enumerate(st):
-                tr += f'<span class="s" data-g="{gt[i]}">{mark_terms(inline(sen, tmarks, ref_ids), pats, "tr", seen_t)}</span>'
+                tr += f'<span class="s" data-g="{gt[i]}" data-o="{at}" data-n="{len(sen)}">{mark_terms(inline(sen, tmarks, ref_ids), pats, "tr", seen_t)}</span>'
+                at += len(sen)
             for q in by_at.get(pid, []):
                 if q['n'] not in placed:
                     print('  query not placed', q['n'], pid)
@@ -326,23 +328,34 @@ def reading(slug_, art, t, d, queries, terms_index):
     </div>
     <div class="typeset bar-type" role="group" aria-label="Text size and line spacing">{TYPE_BUTTONS}</div>
     <span class="gap" aria-hidden="true"></span>
-    <details class="sharemenu pop"><summary class="btn ico" aria-label="Share" title="Share the marked sentence, or the paragraph at the top of the window"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg></summary><div class="menu right"><p class="what"></p><div class="share-items"></div></div></details>
+    <details class="sharemenu pop"><summary class="btn ico" aria-label="Share" title="Share the marked sentence, or the paragraph at the top of the window"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg></summary><div class="menu right"><div class="share-items"></div></div></details>
     <button type="button" class="btn ico" data-suggest-bar aria-label="Suggest a correction" title="Suggest a correction to the marked sentence's paragraph, or to the paragraph at the top of the window"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16v4zM14 6l4 4"/></svg><span class="t">Suggest a correction</span></button>
     {f'<a class="btn ico" href="{quote(pdf)}" download aria-label="Download the PDF" title="Download the PDF"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5V15M7.5 11 12 15.5 16.5 11M5 20.5h14"/></svg></a>' if pdf else ''}
-    <details class="settings pop"><summary class="btn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></summary><div class="settings-panel"><p class="label">Settings</p>
-      <label><input type="checkbox" data-show="lit"> Literal version</label><p class="facts">A close, word-for-word version of the English, shown under each paragraph.{' ' + esc(t['lit_note']) if t.get('lit_note') else ''}</p>
-      <p class="label text-label">Text</p><div class="typeset" role="group" aria-label="Text size and line spacing">{TYPE_BUTTONS}</div></div></details>
   </div></div>"""
+    cog = '<button type="button" class="cog" data-settings aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>'
+    dialog = f"""<dialog class="settings-dialog" id="settings" aria-labelledby="settings-title">
+  <div class="sd-head"><h2 id="settings-title">Settings</h2><button type="button" class="sd-close" data-settings-close aria-label="Close">×</button></div>
+  <section><h3>Text</h3>
+    <div class="sd-row"><span>Size and line spacing</span><div class="typeset" role="group" aria-label="Text size and line spacing">{TYPE_BUTTONS}</div></div>
+  </section>
+  <section><h3>Show</h3>
+    <label class="sd-check"><input type="checkbox" data-show="lit"> <span>Literal version</span></label>
+    <p class="facts">A close, word-for-word version of the English, shown under each paragraph.{' ' + esc(t['lit_note']) if t.get('lit_note') else ''}</p>
+  </section>
+  <section><h3>Appearance</h3>
+    <div class="sd-row"><span>Light or dark</span><div class="typeset themeset" role="group" aria-label="Light or dark"><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div></div>
+  </section>
+</dialog>"""
     title = (f'<div class="titleblock"><h1>{esc(art["title"])}</h1>'
              f'<p>{esc(art["subtitle"])}. {art["cite"]}. Vector translation from the English.</p></div>')
     rail = ('<aside class="rail" aria-label="Concept">'
             '<div class="box empty" id="concept-box" aria-live="polite"><p class="hint">Select an underlined word to see the concept here.</p></div></aside>')
-    main = (title + bar + '<div class="layout"><div class="text">'
+    main = (title + bar + dialog + '<div class="layout"><div class="text">'
             + f'<div class="reading" id="reading" data-version="{t["version"]}" data-lang-name="{esc(t["name"])}" data-english-name="{esc(t["english_name"])}" data-cite="{esc(art["cite_plain"])}" data-title="{esc(art["title"])}" data-repo="{REPO}" data-slug="{slug_}" data-lang="{lang}" data-code="{code}">' + '\n'.join(rows) + '</div>' + '\n'.join(notes)
             + '</div>' + rail + '</div>'
             + f'<script type="application/json" id="terms-data">{json.dumps(terms_index, ensure_ascii=False)}</script>')
     page(f'{slug_}/{lang}/index.html', f'{art["title"]}: {t["name"]}', None, main, '../../',
-         f'{art["title"]} by David M. Berry, English beside the {t["english_name"]} vector translation.')
+         f'{art["title"]} by David M. Berry, English beside the {t["english_name"]} vector translation.', nav_extra=cog)
 
 
 # ---------------------------------------------------------------- terms
