@@ -340,7 +340,7 @@ def terms_page(slug_, art, d):
         for g in d['glossaries'].get(lang, []):
             table.setdefault(g['source'].lower(), {'source': g['source']})[lang] = g
     for key, row in table.items():
-        index[row['source']] = {lang: clean_target(row[lang]['target']) for lang, _ in order if lang in row}
+        index[row['source']] = {lang: row[lang].get('word') or clean_target(row[lang]['target']) for lang, _ in order if lang in row}
     head = '<tr><th>English</th>' + ''.join(f'<th lang="{l}">{esc(n)}</th>' for l, n in order) + '</tr>'
     body = []
     for key in sorted(table):
@@ -352,7 +352,7 @@ def terms_page(slug_, art, d):
                 cells += '<td></td>'
                 continue
             comp = f'<small>not {esc(", ".join(g["competitors"]))}</small>' if g['competitors'] else ''
-            cells += f'<td lang="{lang}">{inline(g["target"])}{comp}</td>'
+            cells += f'<td lang="{lang}">{inline(g.get("word") or g["target"])}{comp}</td>'
         body.append(f'<tr id="{slug(row["source"])}"><td>{esc(row["source"])}</td>{cells}</tr>')
     n_all = sum(1 for r in table.values() if all(l in r for l, _ in order))
     hero = (f'<p class="chip">{esc(art["title"])}</p><h1 class="hero-head">Concepts</h1>'
@@ -495,7 +495,16 @@ def copy_public(slug_, art, private):
             (base / kind).mkdir(parents=True, exist_ok=True)
             for f in sorted((folder / t.get(key, 'text/' + kind)).glob('0*.md')):
                 shutil.copy(f, base / kind / f.name)
-        shutil.copy(folder / t['glossary'], base / 'glossary.csv')
+        # the public glossary has the words only: the working notes of a glossary are not published
+        import csv
+        with open(folder / t['glossary'], encoding='utf-8', newline='') as f:
+            rows_ = list(csv.DictReader(f))
+        cols = [c for c in ('source', 'target', 'word', 'competitors') if any((r.get(c) or '').strip() for r in rows_)]
+        with open(base / 'glossary.csv', 'w', encoding='utf-8', newline='') as f:
+            w = csv.writer(f)
+            w.writerow(cols)
+            for r in rows_:
+                w.writerow([(r.get(c) or '').strip() for c in cols])
         t.setdefault('version', '1')
         t.setdefault('date', '')
         pdfs = sorted((folder / 'pdf').glob(t.get('pdf', '*(Current).pdf')))

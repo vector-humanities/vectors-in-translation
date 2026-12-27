@@ -1,35 +1,35 @@
-source,reading,target,competitors,scope,decided,notes,match
-AI,,KI,AI,whole text,2026-12-25,author's decision; AI only in names and titles,word
-computation,,komputasjon,beregning;databehandling,whole text,2026-12-25,"author's decision, following Norwegian theory usage; beregne and beregnbar for calculate and calculable; computing as databehandling",part
-vector computation,,vektorkomputasjon,vektorberegning,whole text,,proposed,prefix
-vector turn,,vektorvending,vektorvendepunkt,whole text,,"proposed; as den språklige vendingen; also for ""vectorial turn""",prefix
-vector space,,vektorrom,vektorplass,whole text,,proposed; snl/uio usage,prefix
-manifold,,mangfoldighet,mangfoldet;manifoldet,whole text,2026-12-25,author's decision; English in brackets at first use; https://snl.no/mangfoldighet_-_matematikk incl. the manifold hypothesis,part
-meaning (as such),,mening,betydning,whole text,,proposed; mening for the concept,prefix
-meaning (of a word),,betydning,mening,whole text,,proposed; betydning for what a word means,prefix
-weights,,vekter,,whole text,,proposed,prefix
-token (LLM),,token,symbol,whole text,,proposed; kept as in Norwegian usage https://no.wikipedia.org/wiki/Stor_språkmodell,prefix
-token (symbolic AI),,tegn,token,introduction,,proposed,word
-opacity,,ugjennomsiktighet,opasitet,whole text,,proposed,prefix
-smooth (space),,glatt,jevn,whole text,,proposed; glatte og stripete rom in Rossholt 2018,part
-striated (space),,furet,stripet,whole text,2026-12-25,by the author's rule (Norwegian theory usage); furet rom in Berge 2009 and Agora 2000; stripete rom in Rossholt 2018,prefix
-real subsumption,,subsumsjon,underordning;subsumpsjon,whole text,,proposed; reell subsumsjon in Negt and Kluge 1974; Kapitalen 1995-2015 has reelle underordning under kapitalen; given in a translator's note (o2),prefix
-cognitive anaesthesia,,kognitiv anestesi,kognitiv bedøvelse,whole text,,proposed; keeps Buck-Morss's aesthetics/anaesthetics,prefix
-tacit dimension,,tause dimensjon,,whole text,,proposed; Polanyi,prefix
-traversal,,traversering,gjennomløping,whole text,,proposed,prefix
-enclosure,,inngjerding,innhegning,whole text,2026-12-25,Kapitalen (1983 to 2015 editions); corpus correction,prefix
-RLHF,,forsterkende læring fra menneskelig tilbakemelding,,whole text,2026-12-25,Teknologirådet KI-ordliste 2026; singular,word
-lossy,,innebærer tap,tapsgivende,section 1,2026-12-25,tapsgivende is loss-making,word
-training pipeline,,treningsprosess,treningskjede,section 3,2026-12-25,treningskjede is a chain of gyms,prefix
-labour process; valorisation process,,arbeidsprosess; verdiøkningsprosess,,section 3,2026-12-25,Kapitalen,prefix
-shift (noun),,overgang,forskyvning;skifte,whole text,2026-12-25,review: one word for the central movement; forskyves kept as a verb,prefix
-substrate,,substrat,underlag,whole text,2026-12-25,review: underlag ran into lag (layer),prefix
-medium specificity,,mediespesifisitet,,whole text,2026-12-25,review,prefix
-"engagement (with a text, code)",,omgang med,arbeid,section 3,2026-12-25,review: arbeid kept for labour and work,word
-magnitude (of a vector),,lengde,størrelse,section 2,2026-12-25,review: størrelse is quantity,prefix
-tension (Ernst),,spenningsforhold,spenning,section 2,2026-12-25,review: spenning is voltage,prefix
-processing pipeline,,databehandlingskjede,behandlingskjede,introduction,2026-12-25,review: behandlingskjede is patient treatment,prefix
-training run; training round,,treningsrunde,treningskjøring,section 3,2026-12-25,review: treningskjøring is driving practice,prefix
-determinate,,entydig bestemt,bestemt,whole text,2026-12-25,review: bestemt alone reads as certain,prefix
-Indeed,,da også; ja,faktisk;jo;riktignok,whole text,2026-12-25,"review: faktisk is actually, riktignok admittedly",word
-alignment,AI alignment,samsvar,innretting;alignment;KI-tilpasning,S4.1,2026-12-25,"author: alignment as in AI alignment research; samsvar after samsvarsproblemet in the Norwegian Nexus (Harari); English in brackets",word
+source,target,competitors
+AI,KI,AI
+computation,komputasjon,beregning;databehandling
+vector computation,vektorkomputasjon,vektorberegning
+vector turn,vektorvending,vektorvendepunkt
+vector space,vektorrom,vektorplass
+manifold,mangfoldighet,mangfoldet;manifoldet
+meaning (as such),mening,betydning
+meaning (of a word),betydning,mening
+weights,vekter,
+token (LLM),token,symbol
+token (symbolic AI),tegn,token
+opacity,ugjennomsiktighet,opasitet
+smooth (space),glatt,jevn
+striated (space),furet,stripet
+real subsumption,subsumsjon,underordning;subsumpsjon
+cognitive anaesthesia,kognitiv anestesi,kognitiv bedøvelse
+tacit dimension,tause dimensjon,
+traversal,traversering,gjennomløping
+enclosure,inngjerding,innhegning
+RLHF,forsterkende læring fra menneskelig tilbakemelding,
+lossy,innebærer tap,tapsgivende
+training pipeline,treningsprosess,treningskjede
+labour process; valorisation process,arbeidsprosess; verdiøkningsprosess,
+shift (noun),overgang,forskyvning;skifte
+substrate,substrat,underlag
+medium specificity,mediespesifisitet,
+"engagement (with a text, code)",omgang med,arbeid
+magnitude (of a vector),lengde,størrelse
+tension (Ernst),spenningsforhold,spenning
+processing pipeline,databehandlingskjede,behandlingskjede
+training run; training round,treningsrunde,treningskjøring
+determinate,entydig bestemt,bestemt
+Indeed,da også; ja,faktisk;jo;riktignok
+alignment,samsvar,innretting;alignment;KI-tilpasning

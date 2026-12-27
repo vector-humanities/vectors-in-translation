@@ -27,15 +27,14 @@ ARTICLES = {
             {'lang': 'is', 'name': 'Íslenska', 'english_name': 'Icelandic', 'folder': 'berry-vector-theory-is', 'glossary': 'glossary.csv'},
             {'lang': 'fr', 'name': 'Français', 'english_name': 'French', 'folder': 'berry-vector-theory-fr', 'glossary': 'glossary.csv'},
             {'lang': 'de', 'name': 'Deutsch', 'english_name': 'German', 'folder': 'berry-vector-theory-de', 'glossary': 'glossary.csv'},
+            {'lang': 'es', 'name': 'Español', 'english_name': 'Spanish', 'folder': 'berry-vector-theory-es', 'glossary': 'glossary.csv'},
             {'lang': 'pt-BR', 'name': 'Português (Brasil)', 'english_name': 'Brazilian Portuguese', 'folder': 'berry-vector-theory-pt',
              'glossary': 'glossary-pt-BR.csv', 'tr_dir': 'text/pt-BR', 'pdf': '*-BR-*(Current).pdf'},
             {'lang': 'pt-PT', 'name': 'Português (Portugal)', 'english_name': 'European Portuguese', 'folder': 'berry-vector-theory-pt',
              'glossary': 'glossary-pt-PT.csv', 'tr_dir': 'text/pt-PT', 'pdf': '*-PT-*(Current).pdf'},
         ],
         # languages with a glossary only, for the concepts table and the greyed entries of the language list
-        'terms_only': [
-            {'lang': 'es', 'name': 'Español', 'folder': 'berry-vector-theory-es', 'glossary': 'glossary.csv'},
-        ],
+        'terms_only': [],
     },
 }
 
@@ -144,7 +143,8 @@ def glossary(path):
             tgt = (r.get('target') or '').strip()
             if not src or not tgt:
                 continue
-            out.append({'source': src, 'target': tgt,
+            # 'word' is the dictionary form to show, where 'target' is only a stem for matching
+            out.append({'source': src, 'target': tgt, 'word': (r.get('word') or '').strip(),
                         'competitors': [c.strip() for c in (r.get('competitors') or '').split(';') if c.strip()],
                         'match': (r.get('match') or 'word').strip() or 'word',
                         'notes': (r.get('notes') or r.get('evidence') or '').strip()})
