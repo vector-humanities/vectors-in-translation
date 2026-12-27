@@ -357,7 +357,7 @@ def reading(slug_, art, t, d, queries, terms_index):
   </section>
 </dialog>"""
     title = (f'<div class="titleblock"><h1>{esc(art["title"])}</h1>'
-             f'<p>{esc(art["subtitle"])}. {art["cite"]}. Vector translation from the English.</p></div>')
+             f'<p>{esc(art["subtitle"])}. <a href="{art["doi"]}" title="The published article">{art["cite"]}</a>. Vector translation from the English.</p></div>')
     rail = ('<aside class="rail" aria-label="Concept">'
             '<div class="box empty" id="concept-box" aria-live="polite"><p class="hint">Select an underlined word to see the concept here.</p></div></aside>')
     main = (title + bar + dialog + '<div class="layout"><div class="text">'
@@ -516,7 +516,7 @@ def front_page(arts):
     for slug_, art in arts.items():
         links = ''.join(f'<a href="{slug_}/{t["lang"]}/" lang="{t["lang"]}">{esc(t["name"])}</a>' for t in art['texts'])
         n = len(art['texts'])
-        items += (f'<div class="item"><h3><a href="{slug_}/">{esc(art["title"])}</a></h3><div><p>{esc(art["subtitle"])}. {art["cite"]}. '
+        items += (f'<div class="item"><h3><a href="{slug_}/">{esc(art["title"])}</a></h3><div><p>{esc(art["subtitle"])}. <a href="{art["doi"]}">{art["cite"]}</a>. '
                   f'{n} translation{"" if n == 1 else "s"} on this site.{" " + esc(art["coming"]) if art.get("coming") else ""}</p>'
                   f'<p class="links">{links}<a href="{slug_}/concepts.html">Concepts</a></p></div></div>')
     main = '<section><div class="section-bar"><h2>Articles</h2></div>' + items + '</section>'
