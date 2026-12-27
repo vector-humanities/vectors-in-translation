@@ -145,6 +145,7 @@ def glossary(path):
                 continue
             # 'word' is the dictionary form to show, where 'target' is only a stem for matching
             out.append({'source': src, 'target': tgt, 'word': (r.get('word') or '').strip(),
+                        'forms': [x.strip() for x in (r.get('forms') or '').split(';') if x.strip()],
                         'competitors': [c.strip() for c in (r.get('competitors') or '').split(';') if c.strip()],
                         'match': (r.get('match') or 'word').strip() or 'word',
                         'notes': (r.get('notes') or r.get('evidence') or '').strip()})

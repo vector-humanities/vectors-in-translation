@@ -1,16 +1,103 @@
-source,target,competitors
-computation,Komputation,Computation;Berechnung
-computational,komputational,computational;komputationell
-manifold,Mannigfaltigkeit,Mannigfaltige;Manifold
-vector turn,Vektorwende,Vector Turn
-embedding,Embedding,Einbettung
-latent space,latente,Latenzraum;latent space
-weights,Gewicht,Gewichtung
-inscription,Einschreibung,Inskription
-enclosure,Einhegung,Landnahme;Einzäunung
-real subsumption,Subsumtion,Subsumption
-striated,gekerbt,gestreift;gefurcht
-capture,Vereinnahmung,Erfassung
-cognitive anaesthesia,Anästhesie,Betäubung
-AI alignment,Alignment,Ausrichtung
-AI,KI,AI
+source,target,forms,competitors
+AI,KI,KI,AI
+computation,Komputation,Komputation,Computation;Berechnung
+computational,komputational,komputationale;komputationalen;komputationaler;komputational;komputationalem,komputationell
+computable,berechenbar,berechenbar;berechenbare,
+calculable,berechenbar,berechenbar;berechenbare,
+compute (resource),Rechenleistung,Rechenleistung,
+vector theory,Vektortheorie,Vektortheorie,
+vector turn,Vektorwende,Vektorwende,Vector Turn
+digital turn,digitale Wende,digitale Wende;digitalen Wende,
+vector computation,Vektorkomputation,Vektorkomputation,
+vector space,Vektorraum,Vektorraum;Vektorraums;Vektorräume;Vektorräumen,
+vector field,Vektorfeld,Vektorfeld;Vektorfelder;Vektorfelds,
+vector flow,Vektorfluss,Vektorflüsse;Vektorflüssen,
+vector medium,Vektormedium,Vektormedium;Vektormediums,
+vector capitalism,Vektorkapitalismus,Vektorkapitalismus,
+vector subsumption,Vektorsubsumtion,Vektorsubsumtion,
+vector studies,Vektorstudien,Vektorstudien,
+vector translation,Vektorübersetzung,Vektorübersetzung,
+Vectorocene,Vektorozän,Vektorozän,
+manifold,Mannigfaltigkeit,Mannigfaltigkeit;Mannigfaltigkeiten;Mannigfaltigkeitsstruktur,Mannigfaltiges;Manifold
+sub-manifold,Untermannigfaltigkeit,Untermannigfaltigkeiten,
+latent space,latenter Raum,latenter Raum;latentem Raum;latenten Raum,Latenzraum;latent space
+latent continuum,latentes Kontinuum,latente Kontinuum;latentes Kontinuum,
+embedding,Embedding,Embedding;Embeddings,Einbettung
+embedding space,Embedding-Raum,Embedding-Raum;Embedding-Räume;Embedding-Räumen,Einbettungsraum
+token,Token,Tokens;Token,
+token (symbolic AI),Zeichen,Zeichen,Token
+tokenisation,Tokenisierung,Tokenisierungshorizont;Tokenisierungshorizonts;Tokenisierung,
+tokenisation horizon,Tokenisierungshorizont,Tokenisierungshorizont;Tokenisierungshorizonts,
+prompt,Prompt,Prompt;Prompts,
+query,Abfrage,Abfrage,
+weights,Gewichte,Gewichten;Gewichte,Gewichtung
+weight structure,Gewichtsstruktur,Gewichtsstruktur,
+open-weight,offene Gewichte,offenen Gewichten,
+sub-symbolic,subsymbolisch,subsymbolische;subsymbolischen,
+subsymbolic,subsymbolisch,subsymbolische;subsymbolischen,
+meaning,Bedeutung,Bedeutung;Bedeutungen;Bedeutungsbildung,
+inscription,Einschreibung,Einschreibung;Einschreibetechnologien;Einschreibungsansatz,Inskription
+distribution,Verteilung,Verteilung;Verteilungen,
+diffusionisation,Diffusionisierung,Diffusionisierung,
+smooth,glatt,glatte;glatten;glatt;glatter;glattem,
+striated,gekerbt,gekerbte;gekerbtem,gestreift;gefurcht
+striation,Kerbung,Kerbung,
+smoothing,Glättung,Glättung,
+frictionless,reibungslos,reibungslose;reibungslosen,
+dead friction,tote Reibung,toter und lebendiger Reibung;tote Reibung,
+living friction,lebendige Reibung,lebendiger Reibung;lebendige Reibung,
+enclosure,Einhegung,Einhegung,Landnahme;Einzäunung
+capture,Vereinnahmung,Vereinnahmung,Erfassung
+formal subsumption,formelle Subsumtion,formelle Subsumtion;formellen Subsumtion;formeller und reeller Subsumtion,formale Subsumption
+real subsumption,reelle Subsumtion,reelle Subsumtion;reellen Subsumtion;reeller Subsumtion,reale Subsumption
+labour process,Arbeitsprozess,Arbeitsprozesses;Arbeitsprozess,
+valorisation process,Verwertungsprozess,Verwertungsprozess,
+accumulation regime,Akkumulationsregime,Akkumulationsregimes,
+vectoral power,vektorale Macht,vektoralen Macht;vektorale“ Macht,
+vectoralist class,Vektoralistenklasse,Vektoralistenklasse,
+power (political),Macht,Macht,Stärke
+power (capacity),Stärke,Stärke,Macht
+alignment,Alignment,Alignment,Ausrichtung
+large language model,großes Sprachmodell,großen Sprachmodellen;große Sprachmodelle;großen Sprachmodell;großen Sprachmodelle;großes Sprachmodell,
+training data,Trainingsdaten,Trainingsdaten;Trainingsdatensatz,
+fine-tuning,Feinabstimmung,Feinabstimmung,
+foundation model,Foundation Model,Foundation Models,Basismodell
+quantised,quantisiert,quantisiert;quantisierten,normalisiert
+trajectory,Trajektorie,Trajektorie;Trajektorien,
+path,Pfad,Pfad;Pfade;Pfads,
+traversal,Durchquerung,Durchquerung;Durchquerbarkeit;Durchqueren,
+output,Ausgabe,Ausgaben;Ausgabe,
+input,Eingabe,Eingabe;Eingaben,
+layer,Schicht,Schicht;Schichten,
+level,Ebene,Ebene;Ebenen,
+opacity,Opazität,Opazität,
+semblance,Schein,Schein,
+neighbourhood,Nachbarschaft,Nachbarschaft;Nachbarschaften,
+cosine similarity,Kosinusähnlichkeit,Kosinusähnlichkeit,
+cognitive anaesthesia,kognitive Anästhesie,kognitive Anästhesie;kognitiven Anästhesie,kognitive Betäubung
+anaesthetics (Buck-Morss),Anästhetik,Anästhetik,
+cognitive nonconscious,das kognitive Nichtbewusste,kognitiven Nichtbewussten,
+signifying semiotics,signifikante Semiotiken,signifikante Semiotiken;signifikanten zu a-signifikanten Semiotiken,
+asignifying semiotics,a-signifikante Semiotiken,a-signifikanten Semiotiken,
+grammatisation,Grammatisierung,Grammatisierung,
+proletarianisation,Proletarisierung,Proletarisierung,
+know-how,Know-how,Know-how,
+reification,Verdinglichung,Verdinglichung,
+tacit dimension,implizite Dimension,implizite Dimension,stumme Dimension
+medium specificity,Medienspezifik,Medienspezifik,Medienspezifität
+time-critical,zeitkritisch,zeitkritischen;zeitkritischer,
+the Real,das Reelle,dem Reellen,das Reale
+ghost work,Geisterarbeit,Geisterarbeit,
+mechanistic interpretability,mechanistische Interpretierbarkeit,mechanistische Interpretierbarkeit;mechanistischen Interpretierbarkeit,
+slot machine cognition,Spielautomatenkognition,Spielautomatenkognition,
+printing press cognition,Druckerpressenkognition,Druckerpressenkognition,
+epistemic decay,epistemischer Verfall,epistemischen Verfalls,
+dat,Hatze,Hatze,
+cog,Kund,Kund,
+medium,Medium,Medien;Medium;Mediums,
+political economy,politische Ökonomie,politische Ökonomie;politischen Ökonomie,
+topology,Topologie,Topologie,
+gradient,Gradient,Gradienten,
+hallucination,Halluzination,Halluzination,
+perturbation,Perturbation,Perturbation,
+critical AI studies,Critical AI Studies,Critical AI Studies,Kritische KI-Studien
