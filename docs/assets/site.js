@@ -21,9 +21,12 @@
   }
 
   // the download list and the settings panel close on a click elsewhere and on Escape
-  document.querySelectorAll('details.dl, details.settings').forEach(function (d) {
-    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.pop[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('details.pop[open]').forEach(function (d) { d.open = false; d.querySelector('summary').focus(); });
   });
 
   // the language switch keeps the paragraph
@@ -71,16 +74,17 @@
       if (box && box.checked !== on) { box.checked = on; box.dispatchEvent(new Event('change')); }
     }
     function shareBox(par) {
-      var old = document.querySelector('.sharebox'), same = old && old.parentNode === par;
-      if (old) old.remove();
+      var old = holder.querySelector('.sharebox'), same = old && old.getAttribute('data-par') === par.id;
+      if (old) emptyBox();
       if (same) return;
+      document.querySelectorAll('.term.on').forEach(function (t) { t.classList.remove('on'); });
       var on = par.querySelector('.en .s.on'), g = on ? on.getAttribute('data-g') : null;
       var pid = par.id, t = texts(par, g), base = location.href.split('#')[0].split('?')[0];
       var url = base + '#' + pid + (on ? ';s=' + on.getAttribute('data-i') + ';q=' + encodeURIComponent(squash(plain(on)).slice(0, 16)) : '');
       var what = on ? 'sentence in paragraph ' + pid : 'paragraph ' + pid;
       var note = reading.getAttribute('data-cite') + ', ' + what + '. ' + reading.getAttribute('data-english-name') + ' vector translation, version ' + reading.getAttribute('data-version') + ', preliminary.';
       var both = 'English: ' + t.en + '\n\n' + reading.getAttribute('data-lang-name') + ': ' + t.tr + '\n\n' + note + '\n' + url;
-      var box = document.createElement('div'); box.className = 'sharebox';
+      var box = document.createElement('div'); box.className = 'sharebox'; box.setAttribute('data-par', par.id);
       var p = document.createElement('p'); p.className = 'label'; p.textContent = 'Share this ' + (on ? 'sentence' : 'paragraph') + ' against the English'; box.appendChild(p);
       var inp = document.createElement('input'); inp.readOnly = true; inp.value = url; inp.setAttribute('aria-label', 'Link'); box.appendChild(inp);
       var acts = document.createElement('div'); acts.className = 'acts';
@@ -102,9 +106,24 @@
       box.appendChild(acts);
       if (!on) { var hint = document.createElement('p'); hint.className = 'said'; hint.textContent = 'To share one sentence, turn on Match sentences, select the sentence, then choose Share.'; box.appendChild(hint); }
       box.appendChild(said);
-      par.appendChild(box);
+      place(box);
     }
-    reading.addEventListener('click', function (e) { var b = e.target.closest('button.share'); if (b) shareBox(b.closest('.par')); });
+    reading.addEventListener('click', function (e) {
+      var b = e.target.closest('button.share');
+      if (b) { b.closest('details').open = false; shareBox(b.closest('.par')); return; }
+      var c = e.target.closest('button[data-copy]');
+      if (c) {
+        var link = location.href.split('#')[0].split('?')[0] + '#' + c.getAttribute('data-copy');
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function () { c.textContent = 'Link copied'; setTimeout(function () { c.textContent = 'Copy link'; }, 1600); });
+      }
+    });
+    // Share in the bar: the marked sentence if there is one, otherwise the paragraph at the top of the window
+    var barShare = document.querySelector('[data-share-bar]');
+    if (barShare) barShare.addEventListener('click', function () {
+      var on = document.querySelector('.s.on'), par = on && on.closest('.par');
+      if (!par) par = Array.prototype.slice.call(reading.querySelectorAll('.par[id]:not(.head)')).filter(function (x) { return x.getBoundingClientRect().bottom > 90; })[0];
+      if (par) shareBox(par);
+    });
     function openLink() {
       var m = decodeURIComponent(location.hash.slice(1)).match(/^([^;]+);s=(\d+);q=(.*)$/);
       if (!m) return;
@@ -136,6 +155,7 @@
     function setType() {
       body.style.setProperty('--read-size', type.size + 'px');
       body.style.setProperty('--read-lead', String(Math.round(type.lead * 100) / 100));
+      document.querySelectorAll('button[data-type="lead"]').forEach(function (b) { b.setAttribute('aria-pressed', Number(b.getAttribute('data-value')) === type.lead ? 'true' : 'false'); });
       try { localStorage.setItem('tr-type', JSON.stringify(type)); } catch (e) {}
     }
     document.querySelectorAll('button[data-type]').forEach(function (b) {
@@ -143,20 +163,35 @@
         var k = b.getAttribute('data-type');
         var step = Number(b.getAttribute('data-step'));
         if (k === 'reset') { type = { size: 16, lead: 1.5 }; }
-        else if (k === 'lead') { type.lead = leads[Math.min(leads.length - 1, Math.max(0, leads.indexOf(type.lead) + step))]; }
+        else if (k === 'lead') { type.lead = nearestLead(Number(b.getAttribute('data-value'))); }
         else { type.size = Math.min(limits.size[1], Math.max(limits.size[0], type.size + step)); }
         setType();
       });
     });
     setType();
 
+    // the box in the rail, where a concept or a share opens
+    var holder = document.getElementById('concept-box');
+    function emptyBox() {
+      holder.querySelectorAll('.termbox, .sharebox, .close').forEach(function (x) { x.remove(); });
+      holder.classList.add('empty');
+    }
+    function place(box) {
+      emptyBox();
+      var x = document.createElement('button');
+      x.type = 'button'; x.className = 'close'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
+      x.addEventListener('click', function () { emptyBox(); document.querySelectorAll('.term.on').forEach(function (t) { t.classList.remove('on'); }); });
+      holder.appendChild(x);
+      holder.appendChild(box);
+      holder.classList.remove('empty');
+    }
+
     // a term, in every language
     var data = {}, names = {};
     try { data = JSON.parse(document.getElementById('terms-data').textContent); } catch (e) {}
-    document.querySelectorAll('.langs [lang]').forEach(function (el) { names[el.getAttribute('lang')] = el.textContent.replace(/, (concepts|in preparation)$/, ''); });
+    document.querySelectorAll('.pick-list [lang]').forEach(function (el) { names[el.getAttribute('lang')] = el.textContent.replace(/, (concepts only|in preparation)$/, ''); });
     function close() {
-      var old = document.querySelector('.termbox');
-      if (old) old.remove();
+      if (holder.querySelector('.termbox')) emptyBox();
       document.querySelectorAll('.term.on').forEach(function (t) { t.classList.remove('on'); });
     }
     function open(span) {
@@ -195,7 +230,7 @@
         f.appendChild(a); det.appendChild(f);
         box.appendChild(det);
       }
-      par.appendChild(box);
+      place(box);
     }
     document.querySelectorAll('button[data-toggle="sent"]').forEach(function (b) {
       b.addEventListener('click', function () {

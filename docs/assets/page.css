@@ -178,3 +178,106 @@ ins { text-decoration: none; background: color-mix(in srgb, var(--solid-front) 1
 @media (max-width: 720px) {
   .hero.tr .hero-head, .hero.tr.small .hero-head { font-size: 34px; }
 }
+
+/* ---------------------------------------------------------------- the reading page: band, bar, text and rail */
+.band { background: #1d2770; color: #fff; }
+.band .wrap { display: flex; align-items: center; gap: 18px; padding-top: 9px; padding-bottom: 9px; }
+.band .home { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 400 19px/1 var(--head); }
+.band .home svg { width: 34px; height: 34px; flex: none; }
+.band-nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; font: 500 15.5px var(--sans); --box: #1d2770; --box-text: #fff; }
+.band-nav a, .band-nav .theme-toggle { color: #fff; text-decoration: none; padding: 6px 9px; font: inherit; background: none; border: 0; cursor: pointer; }
+.band-nav a:hover, .band-nav .theme-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
+.band-nav .dl summary { font: inherit; padding: 6px 9px; }
+.band-nav .dl-list a { display: block; font-size: 15px; padding: 6px 10px; white-space: nowrap; }
+.band :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.titleblock { padding-top: 24px; }
+.titleblock h1 { font: 400 44px/1.05 var(--head); color: var(--ink); margin: 0 0 6px; }
+.titleblock p { margin: 0; font: 500 14.5px/1.45 var(--sans); color: var(--grey); }
+
+/* one bar for what changes the reading. It stays at the top while the text scrolls */
+.readbar { position: sticky; top: 0; z-index: 5; background: var(--bg); margin-top: 16px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.readbar-in { display: flex; align-items: center; gap: 12px; padding: 7px 0; font: 600 13.5px var(--sans); color: var(--ink); }
+.readbar .state { margin: 0; font-weight: 500; color: var(--grey); min-width: 0; }
+.btn, .pick summary { display: flex; align-items: center; gap: 6px; border: 1px solid var(--ink); border-radius: 3px; padding: 4px 10px; font: 600 13.5px var(--sans); color: var(--ink); background: var(--bg); cursor: pointer; text-decoration: none; list-style: none; white-space: nowrap; }
+.btn:hover, .pick summary:hover { background: var(--ink); color: var(--bg); }
+.pick summary::-webkit-details-marker, .settings summary::-webkit-details-marker, .num summary::-webkit-details-marker { display: none; }
+.pick { position: relative; }
+.pick summary { font-size: 14.5px; }
+.pick summary::after { content: ""; border: 4.5px solid transparent; border-top-color: currentColor; border-bottom: 0; }
+.pick-list { position: absolute; left: 0; top: calc(100% + 6px); z-index: 6; min-width: 250px; background: var(--bg); border: 1px solid var(--ink); border-radius: 3px; padding: 5px 0; }
+.pick-list a, .pick-list span { display: block; padding: 6px 12px; text-decoration: none; font: 600 14px var(--sans); color: var(--ink); }
+.pick-list a:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.pick-list a[aria-current] { background: var(--ink); color: var(--bg); }
+.pick-list .soon { color: var(--grey); font-weight: 500; }
+.seg { margin-left: auto; display: flex; border: 1px solid var(--ink); border-radius: 3px; overflow: hidden; flex: none; }
+.seg label { position: relative; cursor: pointer; display: flex; }
+.seg label + label { border-left: 1px solid var(--ink); }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { padding: 4px 10px; }
+.seg input:checked + span { background: var(--ink); color: var(--bg); }
+.seg input:focus-visible + span { outline: 2px solid var(--solid-front); outline-offset: -2px; }
+.readbar .settings summary { padding: 5px 8px; color: var(--ink); }
+.readbar .settings[open] summary { background: var(--ink); color: var(--bg); }
+.readbar .settings-panel { font: 600 13px var(--sans); color: var(--text); }
+.readbar .settings-panel label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink); }
+
+/* text beside a rail */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; column-gap: 32px; align-items: start; }
+.rail { position: sticky; top: 52px; padding-top: 16px; }
+.par, .par.head, section[id], .nr { scroll-margin-top: 62px; }
+.par { grid-template-columns: 54px minmax(0, 1fr) minmax(0, 1fr); }
+.hide-en .par { grid-template-columns: 54px minmax(0, 760px); }
+
+/* the paragraph number is the only thing in the margin. It opens a menu */
+.num { position: relative; font: 700 12.5px var(--sans); color: var(--ink); }
+.num summary, .num > a { list-style: none; cursor: pointer; display: inline-block; padding: 2px 5px; margin-left: -5px; border-radius: 3px; text-decoration: none; color: var(--ink); }
+.num summary:hover, .num > a:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.num[open] summary { background: var(--ink); color: var(--bg); }
+.menu { position: absolute; left: -5px; top: 26px; z-index: 4; width: 178px; background: var(--bg); border: 1px solid var(--ink); border-radius: 3px; padding: 4px 0; font: 600 13.5px var(--sans); }
+.menu p { margin: 0; padding: 5px 12px 6px; font: 500 12.5px var(--sans) !important; color: var(--grey); border-bottom: 1px solid var(--rule); }
+.menu button, .menu a { display: block; width: 100%; text-align: left; padding: 6px 12px; background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer; text-decoration: none; }
+.menu button:hover, .menu a:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.menu .hr { border-top: 1px solid var(--rule); margin-top: 4px; padding-top: 8px; }
+
+/* concepts: a faint mark until selected */
+.term { text-decoration: underline dotted; text-decoration-color: var(--link-line); text-decoration-thickness: 1px; }
+.term:hover { text-decoration-style: solid; text-decoration-color: var(--solid-front); }
+.term.on { text-decoration: underline solid; text-decoration-color: var(--solid-front); text-decoration-thickness: 2px; background: color-mix(in srgb, var(--chip) 45%, transparent); }
+
+/* the rail: text buttons, and under them the box where a concept or a share always opens */
+.rail .tools { display: flex; }
+.typeset .lead { font: 600 13px var(--sans); }
+.typeset button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.box { margin-top: 12px; border-top: 2px solid var(--ink); background: color-mix(in srgb, var(--chip) 30%, var(--bg)); padding: 10px 14px 12px; position: relative; hyphens: manual; }
+.box.empty { background: none; border-top-color: var(--rule); }
+.box .hint { margin: 0; font: 500 13px/1.45 var(--sans); color: var(--grey); }
+.box:not(.empty) .hint { display: none; }
+.box .termbox, .box .sharebox { grid-column: auto; margin: 0; padding: 0; border: 0; background: none; }
+.box .termbox dl { grid-template-columns: 1fr; gap: 8px; }
+.box .termbox .label, .box .sharebox .label { padding-right: 22px; }
+.box .close { position: absolute; right: 6px; top: 5px; width: 24px; height: 24px; background: none; border: 0; font: 500 18px/1 var(--sans); color: var(--grey); cursor: pointer; border-radius: 3px; }
+.box .close:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); color: var(--ink); }
+.box .sharebox .acts { flex-direction: column; align-items: stretch; }
+.box .sharebox .acts button, .box .sharebox .acts a { text-align: center; }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: fixed; left: 0; right: 0; bottom: 0; top: auto; padding: 0; z-index: 6; }
+  .rail .tools { display: none; }
+  .box { margin: 0; padding: 10px 16px 14px; max-height: 46vh; overflow: auto; border-top: 2px solid var(--ink); background: color-mix(in srgb, var(--chip) 30%, var(--bg)); }
+  .box.empty { display: none; }
+  .box .termbox dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .box .sharebox .acts { flex-direction: row; }
+  .readbar .state { display: none; }
+  .band-nav a { display: none; }
+  .band-nav a:first-child, .band-nav .dl-list a { display: block; }
+}
+@media (min-width: 1101px) { .settings-panel .text-label, .settings-panel .typeset { display: none; } }
+@media (max-width: 900px) {
+  .par, .hide-en .par { grid-template-columns: 1fr; }
+  .readbar-in { flex-wrap: wrap; gap: 8px; }
+  .seg { margin-left: 0; }
+  .band .home span { font-size: 16px; }
+  .titleblock h1 { font-size: 34px; }
+}

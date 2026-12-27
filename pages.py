@@ -133,15 +133,29 @@ def downloads_menu(root):
             out += f'<p>{esc(art)}</p>'
             last = art
         out += f'<a href="{root}{quote(path)}" lang="{lang}" download>{esc(name)}, PDF</a>'
-    return f'<details class="dl"><summary>Download</summary><div class="dl-list">{out}</div></details>'
+    return f'<details class="dl pop"><summary>Download</summary><div class="dl-list">{out}</div></details>'
 
 
 def page(path, title, hero, main, root, desc='', small=False, nav_extra=''):
     """root: relative path from this page to the site root, ending in / or empty."""
     nav = f"""<nav class="nav-boxes" aria-label="Contents">
       <div class="box"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a></div>
-      <div class="box"><a href="{root}vector-theory/concepts.html">Concepts</a><a href="{root}vector-theory/queries.html">Queries</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>{nav_extra}</div>
+      <div class="box"><a href="{root}vector-theory/concepts.html">Concepts</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>{nav_extra}</div>
     </nav>"""
+    if hero is None:
+        # reading pages: a short band, so that the text starts near the top
+        header = f"""<header class="band"><div class="wrap">
+    <a class="home" href="{root}" aria-label="Vectors in Translation, front page">{mark_svg()}<span>Vectors in Translation</span></a>
+    <nav class="band-nav" aria-label="Contents"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a><a href="{root}vector-theory/concepts.html">Concepts</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button></nav>
+  </div></header>"""
+    else:
+        header = f"""<header class="hero tr{' small' if small else ''}">
+  <div class="hero-top wrap">
+    <a class="logo-box" href="{VH}" aria-label="Vector Humanities, home">{mark_svg()}<span>Vector<br>Humanities</span></a>
+    {nav}
+  </div>
+  <div class="wrap"><div class="hero-story">{hero}</div></div>
+</header>"""
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -158,13 +172,7 @@ def page(path, title, hero, main, root, desc='', small=False, nav_extra=''):
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="hero tr{' small' if small else ''}">
-  <div class="hero-top wrap">
-    <a class="logo-box" href="{VH}" aria-label="Vector Humanities, home">{mark_svg()}<span>Vector<br>Humanities</span></a>
-    {nav}
-  </div>
-  <div class="wrap"><div class="hero-story">{hero}</div></div>
-</header>
+{header}
 <main id="main" class="wrap">
 {main}
 </main>
@@ -195,8 +203,9 @@ def langs_nav(art, current, root):
 TYPE_BUTTONS = (
     '<button type="button" data-type="size" data-step="-1" aria-label="Smaller text" title="Smaller text"><span class="a-small">A</span></button>'
     '<button type="button" data-type="size" data-step="1" aria-label="Larger text" title="Larger text"><span class="a-large">A</span></button>'
-    '<button type="button" data-type="lead" data-step="-1" aria-label="Closer line spacing" title="Closer line spacing (1, 1.5, 2)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7h14M3 10h14M3 13h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>'
-    '<button type="button" data-type="lead" data-step="1" aria-label="Wider line spacing" title="Wider line spacing (1, 1.5, 2)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 4h14M3 10h14M3 16h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>'
+    '<button type="button" class="lead" data-type="lead" data-value="1" aria-pressed="false" aria-label="Line spacing 1" title="Line spacing 1">1</button>'
+    '<button type="button" class="lead" data-type="lead" data-value="1.5" aria-pressed="true" aria-label="Line spacing 1.5" title="Line spacing 1.5">1.5</button>'
+    '<button type="button" class="lead" data-type="lead" data-value="2" aria-pressed="false" aria-label="Line spacing 2" title="Line spacing 2">2</button>'
     '<button type="button" data-type="reset" aria-label="Reset text" title="Reset text"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1M4 3.5v3h3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
 
 
@@ -231,9 +240,10 @@ def reading(slug_, art, t, d, queries, terms_index):
         edit = f'{REPO}/edit/main/docs/{slug_}/{lang}/translation/{r["file"]}#L{r["line"]}'
         body = f'Paragraph {gid}, version {t["version"]}\n\nCurrent wording:\n{r["tr"][:400]}\n\nSuggested wording:\n\nReason:\n'
         comment = f'{REPO}/issues/new?title={quote(gid)}&body={quote(body)}'
-        page_ = f'<span>p. {r["page"]}</span>' if r.get('page') else ''
-        return (f'<div class="where"><a class="pid" href="#{pid}" title="Link to this paragraph">{pid}</a>{page_}'
-                f'<button type="button" class="share" data-share="{pid}">Share</button><a href="{edit}">Edit</a><a href="{comment}">Comment</a></div>')
+        page_ = f'<p>Page {r["page"]} of the article</p>' if r.get('page') else ''
+        return (f'<details class="num pop"><summary class="pid" title="Share or correct this paragraph">{pid}</summary><div class="menu">{page_}'
+                f'<button type="button" class="share" data-share="{pid}">Share</button><button type="button" data-copy="{pid}">Copy link</button>'
+                f'<a class="hr" href="{edit}">Suggest a correction</a><a href="{comment}">Comment</a></div></details>')
 
     rows = [f'<div class="par head cols"><div></div><div class="cols-head en">English, as published</div><div class="cols-head">{esc(t["name"])}</div></div>']
     for r in text['rows']:
@@ -243,7 +253,7 @@ def reading(slug_, art, t, d, queries, terms_index):
             hid = 'title' if k == 'title' else f's{pid}'
             tag = 'h2' if k == 'title' else 'h3'
             where = '' if k == 'title' else f'<a class="pid" href="#{hid}">§ {pid}</a>'
-            rows.append(f'<div class="par head {k}" id="{hid}"><div class="where">{where}</div>'
+            rows.append(f'<div class="par head {k}" id="{hid}"><div class="num">{where}</div>'
                         f'<{tag} class="en">{inline(strip(r["en"]))}</{tag}><{tag} lang="{lang}">{inline(strip(r["tr"]), tmarks, ref_ids)}</{tag}></div>')
             continue
         if k == 'keywords':
@@ -279,32 +289,44 @@ def reading(slug_, art, t, d, queries, terms_index):
         en = inline(n['en'])
         for q in by_at.get('N' + n['n'], []):
             en, _ = mark_phrase(en, q['phrase'], q['n'], q.get('context'))
-        notes.append(f'<div class="par note-row" id="n{n["n"]}"><div class="where"><a class="pid" href="#r-{n["n"]}" title="Back to the text">Note {n["n"]} <span aria-hidden="true">↑</span></a></div>'
+        notes.append(f'<div class="par note-row" id="n{n["n"]}"><div class="num"><a class="pid" href="#r-{n["n"]}" title="Back to the text">Note {n["n"]} <span aria-hidden="true">↑</span></a></div>'
                      f'<p class="en">{en}</p><div class="tr" lang="{lang}"><p>{inline(n["tr"] or "", tmarks, ref_ids)}</p>{answer_notes("N" + n["n"])}</div></div>')
     notes.append('</section>')
     if text['tnotes']:
         notes.append('<section aria-labelledby="tn-head"><div class="section-bar"><h2 id="tn-head">Translator’s notes</h2></div>')
         for n in text['tnotes']:
-            notes.append(f'<div class="par note-row" id="t-{n["k"]}"><div class="where"><a class="pid" href="#r-{n["k"]}" title="Back to the text">Note {tmarks[n["k"]]} <span aria-hidden="true">↑</span></a></div>'
+            notes.append(f'<div class="par note-row" id="t-{n["k"]}"><div class="num"><a class="pid" href="#r-{n["k"]}" title="Back to the text">Note {tmarks[n["k"]]} <span aria-hidden="true">↑</span></a></div>'
                          f'<p class="en"></p><div class="tr" lang="{lang}"><p>{inline(n["text"], tmarks)}</p></div></div>')
         notes.append('</section>')
 
     pdf = t.get('pdf_name')
-    links = (f'<a href="{quote(pdf)}">PDF</a>' if pdf else '') + '<a href="corrections.html">Corrections</a>'
-    settings = f'''<details class="settings"><summary aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></summary><div class="settings-panel"><p class="label">Settings</p><label><input type="checkbox" data-show="sent"> Match sentences</label><p class="facts">Select a sentence in either language to mark it and its counterpart.</p><label><input type="checkbox" data-show="lit"> Literal version</label><p class="facts">The close, word-for-word version made before the translation, shown under each paragraph.</p><p class="label text-label">Text</p><div class="typeset" role="group" aria-label="Text size and line spacing">{TYPE_BUTTONS}</div></div></details>'''
-    state = f"""<div class="state">
-    <p class="facts">Preliminary translation, version {t['version']}, {t['date']}. Drafted and checked by AI agents. No {t['english_name']} speaker has read it yet.</p>
-    <p class="links">{links}</p>
-    <div class="show"><label><input type="checkbox" data-show="en" checked> English</label><label><input type="checkbox" data-show="terms" checked> Concepts</label></div>
-  </div>"""
-    hero = (f'<p class="chip">Vector translation, from English</p><h1 class="hero-head">{esc(art["title"])}</h1>'
-            f'<p class="standfirst">{esc(art["subtitle"])}. {art["cite"]}. The English article beside the translation, paragraph by paragraph.</p>')
-    main = (langs_nav(art, lang, '../../') + state + '<div class="typebar" role="toolbar" aria-label="Text size, line spacing and sentence matching">' + TYPE_BUTTONS
-            + '<button type="button" data-toggle="sent" aria-pressed="false" aria-label="Match sentences" title="Match sentences"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 6h6M12 6h6M2 14h6M12 14h6M8 6c2 0 2 8 4 8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button></div>'
+    picks = ''.join(f'<a href="../{x["lang"]}/" data-keep-hash lang="{x["lang"]}"{" aria-current=\"true\"" if x["lang"] == lang else ""}>{esc(x["name"])}</a>' for x in art['texts'])
+    picks += ''.join(f'<a class="soon" href="../concepts.html" lang="{x["lang"]}">{esc(x["name"])}, concepts only</a>' for x in art['terms_only'])
+    picks += '<span class="soon" lang="tr">Türkçe, in preparation</span>'
+    bar = f"""<div class="readbar"><div class="readbar-in">
+    <details class="pick pop"><summary lang="{lang}" title="Language">{esc(t['name'])}</summary><div class="pick-list">{picks}</div></details>
+    <p class="state">Preliminary, version {t['version']}, {t['date']}. Not yet read by a {t['english_name']} speaker. <a href="corrections.html">Corrections</a></p>
+    <div class="seg" role="group" aria-label="Show">
+      <label><input type="checkbox" data-show="en" checked><span>English</span></label>
+      <label><input type="checkbox" data-show="terms" checked><span>Concepts</span></label>
+      <label><input type="checkbox" data-show="sent"><span title="Select a sentence in either language to mark it and its counterpart">Sentences</span></label>
+    </div>
+    <button type="button" class="btn" data-share-bar>Share</button>
+    {f'<a class="btn" href="{quote(pdf)}" download>PDF</a>' if pdf else ''}
+    <details class="settings pop"><summary class="btn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></summary><div class="settings-panel"><p class="label">Settings</p>
+      <label><input type="checkbox" data-show="lit"> Literal version</label><p class="facts">The close, word-for-word version made before the translation, shown under each paragraph.</p>
+      <p class="label text-label">Text</p><div class="typeset" role="group" aria-label="Text size and line spacing">{TYPE_BUTTONS}</div></div></details>
+  </div></div>"""
+    title = (f'<div class="titleblock"><h1>{esc(art["title"])}</h1>'
+             f'<p>{esc(art["subtitle"])}. {art["cite"]}. Vector translation from the English.</p></div>')
+    rail = ('<aside class="rail" aria-label="Text tools and concept"><div class="tools typeset" role="toolbar" aria-label="Text size and line spacing">' + TYPE_BUTTONS + '</div>'
+            '<div class="box empty" id="concept-box" aria-live="polite"><p class="hint">Select an underlined word to see the concept here.</p></div></aside>')
+    main = (title + bar + '<div class="layout"><div class="text">'
             + f'<div class="reading" id="reading" data-version="{t["version"]}" data-lang-name="{esc(t["name"])}" data-english-name="{esc(t["english_name"])}" data-cite="{esc(art["cite_plain"])}">' + '\n'.join(rows) + '</div>' + '\n'.join(notes)
+            + '</div>' + rail + '</div>'
             + f'<script type="application/json" id="terms-data">{json.dumps(terms_index, ensure_ascii=False)}</script>')
-    page(f'{slug_}/{lang}/index.html', f'{art["title"]}: {t["name"]}', hero, main, '../../',
-         f'{art["title"]} by David M. Berry, English beside the {t["english_name"]} vector translation.', small=True, nav_extra=settings)
+    page(f'{slug_}/{lang}/index.html', f'{art["title"]}: {t["name"]}', None, main, '../../',
+         f'{art["title"]} by David M. Berry, English beside the {t["english_name"]} vector translation.')
 
 
 # ---------------------------------------------------------------- terms
@@ -443,15 +465,15 @@ def article_page(slug_, art, counts):
     main = ('<section><div class="section-bar"><h2>Languages</h2></div>' + '\n'.join(entries) + '</section>'
             '<section><div class="section-bar"><h2>Across the languages</h2></div>'
             '<div class="item"><h3><a href="concepts.html">Concepts</a></h3><div><p>Each concept of the English with its rendering in every language and the alternatives set aside.</p></div></div>'
-            '<div class="item"><h3><a href="queries.html">Queries on the English</a></h3><div><p>Places where translating showed the published English could be read in more than one way, with the author’s answers.</p></div></div></section>')
+            '</section>')
     page(f'{slug_}/index.html', art['title'], hero, main, '../', f'{art["title"]} in translation.')
 
 
 def front_page(arts):
     hero = ('<p class="chip">Vector Humanities</p><h1 class="hero-head">Vectors in Translation</h1>'
-            '<p class="standfirst">Two articles by David M. Berry translated from English by vector translation, each shown beside the English with its concepts, its corrections and the questions the translating raised.</p>')
+            '<p class="standfirst">Two articles by David M. Berry translated from English by vector translation, each shown beside the English, paragraph by paragraph, with its concepts and its corrections.</p>')
     main = ('<section><div class="section-bar"><h2>Articles</h2></div>'
-            '<div class="item"><h3><a href="vector-theory/">Vector Theory</a></h3><div><p>Epistemology, Political Economy, and Probabilistic Computation. <i>Philosophy &amp; Technology</i> 39, 2026. Norwegian and French on this site, five more languages with their concepts decided.</p><p class="links"><a href="vector-theory/nb/" lang="nb">Norsk bokmål</a><a href="vector-theory/fr/" lang="fr">Français</a><a href="vector-theory/concepts.html">Concepts</a><a href="vector-theory/queries.html">Queries</a></p></div></div>'
+            '<div class="item"><h3><a href="vector-theory/">Vector Theory</a></h3><div><p>Epistemology, Political Economy, and Probabilistic Computation. <i>Philosophy &amp; Technology</i> 39, 2026. Norwegian and French on this site, five more languages with their concepts decided.</p><p class="links"><a href="vector-theory/nb/" lang="nb">Norsk bokmål</a><a href="vector-theory/fr/" lang="fr">Français</a><a href="vector-theory/concepts.html">Concepts</a></p></div></div>'
             '<div class="item"><h3>Synthetic media and computational capitalism</h3><div><p><i>AI &amp; Society</i> 40, 2025. In preparation in seven languages.</p></div></div></section>')
     page('index.html', 'Vectors in Translation', hero, main, '', 'Articles by David M. Berry in vector translation.')
     page('synthetic-media/index.html', 'Synthetic media and computational capitalism',
@@ -493,7 +515,8 @@ def write(articles, data, private):
         shutil.copy(HERE / 'assets' / f, OUT / 'assets' / f)
     for slug_, art in articles.items():
         d = data[slug_]
-        queries = json.loads((HERE / 'queries' / f'{slug_}.json').read_text(encoding='utf-8'))
+        # queries on the English are kept out of the public site: the file, when present, is in the ignored _tmp folder
+        queries = []
         copy_public(slug_, art, private)
         index = terms_page(slug_, art, d)
         gl = HERE / 'glosses' / f'{slug_}.json'
@@ -510,7 +533,6 @@ def write(articles, data, private):
         for t in art['texts']:
             reading(slug_, art, t, d, queries, index)
             counts[t['lang']] = corrections_page(slug_, art, t, private)
-        queries_page(slug_, art, d, queries)
         article_page(slug_, art, counts)
         print(slug_, 'corrections', counts)
     front_page(articles)

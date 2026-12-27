@@ -1,6 +1,6 @@
 # Vectors in Translation
 
-Articles by David M. Berry in vector translation, each shown beside the English, paragraph by paragraph, with its concepts, its corrections and the questions that translating raised about the English.
+Articles by David M. Berry in vector translation, each shown beside the English, paragraph by paragraph, with its concepts and its corrections.
 
 Site: https://vector-humanities.github.io/vectors-in-translation/
 
@@ -20,7 +20,7 @@ Accepted corrections are applied to the working text and appear here with the ne
 ## What is here
 
 - `docs/` is the site as published, with the texts: the English source, each translation, its literal version, its glossary and its PDF.
-- `build.py` and `pages.py` build `docs/` from the working translation folders, which are not public. `assets/` holds the page styles and script, `queries/` the queries on the English, `source/` the abstract and keywords of the published English.
+- `build.py` and `pages.py` build `docs/` from the working translation folders, which are not public. `assets/` holds the page styles and script, `glosses/` the article's own definitions of its concepts, `source/` the abstract and keywords of the published English.
 - The design is the [Vector Humanities](https://vector-humanities.github.io/) stylesheet.
 
 ## Texts
