@@ -146,13 +146,13 @@ def page(path, title, hero, main, root, desc='', small=False, nav_extra=''):
     """root: relative path from this page to the site root, ending in / or empty."""
     nav = f"""<nav class="nav-boxes" aria-label="Contents">
       <div class="box"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a></div>
-      <div class="box"><a href="{root}{CURRENT}/concepts.html">Concepts</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>{nav_extra}</div>
+      <div class="box"><a href="{root}{CURRENT}/concepts.html">Concepts</a><a href="{METHOD}">Method</a><button type="button" class="about-link" data-about>About</button>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>{nav_extra}</div>
     </nav>"""
     if hero is None:
         # reading pages: a short band, so that the text starts near the top
         header = f"""<header class="band"><div class="wrap">
     <a class="home" href="{root}" aria-label="Vectors in Translation, front page">{mark_svg()}<span>Vectors in Translation</span></a>
-    <nav class="band-nav" aria-label="Contents"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a><a href="{root}{CURRENT}/concepts.html">Concepts</a><a href="{METHOD}">Method</a>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>{nav_extra}</nav>
+    <nav class="band-nav" aria-label="Contents"><a href="{root}vector-theory/">Vector Theory</a><a href="{root}synthetic-media/">Synthetic Media</a><a href="{root}{CURRENT}/concepts.html">Concepts</a><a href="{METHOD}">Method</a><button type="button" class="about-link" data-about>About</button>{downloads_menu(root)}<button class="theme-toggle" type="button" aria-label="Switch between light and dark">Dark</button>{nav_extra}</nav>
   </div></header>"""
     else:
         header = f"""<header class="hero tr{' small' if small else ''}">
@@ -188,6 +188,16 @@ def page(path, title, hero, main, root, desc='', small=False, nav_extra=''):
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 {header}
+<dialog class="settings-dialog about-dialog" id="about" aria-labelledby="about-title">
+  <div class="sd-head"><h2 id="about-title">Vectors in Translation</h2><button type="button" class="sd-close" data-about-close aria-label="Close">×</button></div>
+  <section>
+    <p>Articles by David M. Berry in translation, each shown beside the English, paragraph by paragraph.</p>
+    <p>The translations are preliminary. They were made with the vector translation kit, an experimental set of methods using AI agents to perform multiple attempts at translation, using a corpus to guide word choice and translation veracity. Each page gives the version it shows and says whether a speaker of the language has read it.</p>
+    <p>Corrections are welcome. On a reading page, choose a paragraph's number or Correction in the bar, change the wording and send it. A GitHub account is needed for that step.</p>
+    <p>The articles and their translations are licensed CC BY 4.0.</p>
+  </section>
+  <section><p class="links"><a href="{METHOD}">The method</a><a href="{VH}">Vector Humanities</a><a href="{REPO}">Source on GitHub</a><a href="{root}suggestions.html">Suggestions from readers</a></p></section>
+</dialog>
 <main id="main" class="wrap">
 {main}
 </main>

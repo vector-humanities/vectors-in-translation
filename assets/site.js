@@ -38,6 +38,14 @@
     document.querySelectorAll('details.pop[open]').forEach(function (d) { d.open = false; d.querySelector('summary').focus(); });
   });
 
+  // about: a dialog on every page
+  var about = document.getElementById('about');
+  if (about && about.showModal) {
+    document.querySelectorAll('[data-about]').forEach(function (b) { b.addEventListener('click', function () { about.showModal(); }); });
+    about.querySelectorAll('[data-about-close]').forEach(function (b) { b.addEventListener('click', function () { about.close(); }); });
+    about.addEventListener('click', function (e) { if (e.target === about) about.close(); });
+  }
+
   // settings: a dialog opened from the cog in the band
   var dlg = document.getElementById('settings');
   if (dlg && dlg.showModal) {
