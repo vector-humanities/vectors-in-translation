@@ -329,3 +329,8 @@ ins { text-decoration: none; background: color-mix(in srgb, var(--solid-front) 1
 .box .termbox .facts { margin-top: 6px; font-size: 12px !important; }
 .box .close { top: 4px; }
 @media (max-width: 720px) { .box .termbox { grid-template-columns: 1fr; } .box .termbox .label, .box .termbox .others { grid-column: 1; } }
+
+/* a marked sentence is blue. The warm tint is kept for a selected concept and its bar */
+.match-sent .s:hover { background: color-mix(in srgb, var(--solid-front) 9%, transparent); }
+.match-sent .s.on, .s.on { background: color-mix(in srgb, var(--solid-front) 20%, transparent); }
+.s.on .term.on, .term.on { background: color-mix(in srgb, var(--chip) 70%, var(--bg)); }
