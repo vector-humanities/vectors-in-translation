@@ -305,7 +305,7 @@ def reading(slug_, art, t, d, queries, terms_index):
     picks += '<span class="soon" lang="tr">Türkçe, in preparation</span>'
     bar = f"""<div class="readbar"><div class="readbar-in">
     <details class="pick pop"><summary lang="{lang}" title="Language">{esc(t['name'])}</summary><div class="pick-list">{picks}</div></details>
-    <p class="state">Preliminary, version {t['version']}, {t['date']}. Not yet read by a {t['english_name']} speaker. <a href="corrections.html">Corrections</a></p>
+    <p class="state">Preliminary, version {t['version']}, {t['date']}. Not yet read by {'an' if t['english_name'][0] in 'AEIOU' else 'a'} {t['english_name']} speaker. <a href="corrections.html">Corrections</a></p>
     <div class="seg" role="group" aria-label="Show">
       <label><input type="checkbox" data-show="en" checked><span>English</span></label>
       <label><input type="checkbox" data-show="terms" checked><span>Concepts</span></label>
@@ -472,10 +472,11 @@ def article_page(slug_, art, counts):
 
 
 def front_page(arts):
+    vt = arts['vector-theory']
     hero = ('<p class="chip">Vector Humanities</p><h1 class="hero-head">Vectors in Translation</h1>'
             '<p class="standfirst">Two articles by David M. Berry translated from English by vector translation, each shown beside the English, paragraph by paragraph, with its concepts and its corrections.</p>')
     main = ('<section><div class="section-bar"><h2>Articles</h2></div>'
-            '<div class="item"><h3><a href="vector-theory/">Vector Theory</a></h3><div><p>Epistemology, Political Economy, and Probabilistic Computation. <i>Philosophy &amp; Technology</i> 39, 2026. Norwegian and French on this site, five more languages with their concepts decided.</p><p class="links"><a href="vector-theory/nb/" lang="nb">Norsk bokmål</a><a href="vector-theory/fr/" lang="fr">Français</a><a href="vector-theory/concepts.html">Concepts</a></p></div></div>'
+            '<div class="item"><h3><a href="vector-theory/">Vector Theory</a></h3><div><p>Epistemology, Political Economy, and Probabilistic Computation. <i>Philosophy &amp; Technology</i> 39, 2026. ' + str(len(vt['texts'])) + ' translations on this site.</p><p class="links">' + ''.join(f'<a href="vector-theory/{t["lang"]}/" lang="{t["lang"]}">{esc(t["name"])}</a>' for t in vt['texts']) + '<a href="vector-theory/concepts.html">Concepts</a></p></div></div>'
             '<div class="item"><h3>Synthetic media and computational capitalism</h3><div><p><i>AI &amp; Society</i> 40, 2025. In preparation in seven languages.</p></div></div></section>')
     page('index.html', 'Vectors in Translation', hero, main, '', 'Articles by David M. Berry in vector translation.')
     page('synthetic-media/index.html', 'Synthetic media and computational capitalism',
@@ -490,12 +491,14 @@ def copy_public(slug_, art, private):
     shutil.copy(private / art['english'], dst / Path(art['english']).name)
     for t in art['texts']:
         folder, base = private / t['folder'], OUT / slug_ / t['lang']
-        for kind in ('translation', 'literal'):
+        for kind, key in (('translation', 'tr_dir'), ('literal', 'lit_dir')):
             (base / kind).mkdir(parents=True, exist_ok=True)
-            for f in sorted((folder / 'text' / kind).glob('0*.md')):
+            for f in sorted((folder / t.get(key, 'text/' + kind)).glob('0*.md')):
                 shutil.copy(f, base / kind / f.name)
         shutil.copy(folder / t['glossary'], base / 'glossary.csv')
-        pdfs = sorted((folder / 'pdf').glob('*(Current).pdf'))
+        t.setdefault('version', '1')
+        t.setdefault('date', '')
+        pdfs = sorted((folder / 'pdf').glob(t.get('pdf', '*(Current).pdf')))
         if pdfs:
             name = pdfs[0].name.replace(' (Current)', '')
             shutil.copy(pdfs[0], base / name)

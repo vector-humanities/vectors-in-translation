@@ -20,19 +20,21 @@ ARTICLES = {
         'cite_plain': 'David M. Berry, “Vector Theory: Epistemology, Political Economy, and Probabilistic Computation”, Philosophy & Technology 39, article 149 (2026), https://doi.org/10.1007/s13347-026-01162-w',
         'english': 'berry-vector-theory/source/vector-theory-en.md',
         # languages with a full text; order is the order of the language switch
+        # languages with a full text; order is the order of the language list.
+        # tr_dir, lit_dir and pdf name a folder's own layout where it differs from text/translation, text/literal and *(Current).pdf
         'texts': [
-            {'lang': 'nb', 'name': 'Norsk bokmål', 'english_name': 'Norwegian', 'folder': 'berry-vector-theory',
-             'glossary': 'glossary.csv', 'version': '10', 'date': '27 December 2026'},
-            {'lang': 'fr', 'name': 'Français', 'english_name': 'French', 'folder': 'berry-vector-theory-fr',
-             'glossary': 'glossary.csv', 'version': '3', 'date': '27 December 2026'},
+            {'lang': 'nb', 'name': 'Norsk bokmål', 'english_name': 'Norwegian', 'folder': 'berry-vector-theory', 'glossary': 'glossary.csv'},
+            {'lang': 'is', 'name': 'Íslenska', 'english_name': 'Icelandic', 'folder': 'berry-vector-theory-is', 'glossary': 'glossary.csv'},
+            {'lang': 'fr', 'name': 'Français', 'english_name': 'French', 'folder': 'berry-vector-theory-fr', 'glossary': 'glossary.csv'},
+            {'lang': 'de', 'name': 'Deutsch', 'english_name': 'German', 'folder': 'berry-vector-theory-de', 'glossary': 'glossary.csv'},
+            {'lang': 'pt-BR', 'name': 'Português (Brasil)', 'english_name': 'Brazilian Portuguese', 'folder': 'berry-vector-theory-pt',
+             'glossary': 'glossary-pt-BR.csv', 'tr_dir': 'text/pt-BR', 'pdf': '*-BR-*(Current).pdf'},
+            {'lang': 'pt-PT', 'name': 'Português (Portugal)', 'english_name': 'European Portuguese', 'folder': 'berry-vector-theory-pt',
+             'glossary': 'glossary-pt-PT.csv', 'tr_dir': 'text/pt-PT', 'pdf': '*-PT-*(Current).pdf'},
         ],
-        # languages with a glossary only, for the terms table and the greyed entries of the switch
+        # languages with a glossary only, for the concepts table and the greyed entries of the language list
         'terms_only': [
-            {'lang': 'is', 'name': 'Íslenska', 'folder': 'berry-vector-theory-is', 'glossary': 'glossary.csv'},
-            {'lang': 'de', 'name': 'Deutsch', 'folder': 'berry-vector-theory-de', 'glossary': 'glossary.csv'},
             {'lang': 'es', 'name': 'Español', 'folder': 'berry-vector-theory-es', 'glossary': 'glossary.csv'},
-            {'lang': 'pt-BR', 'name': 'Português (Brasil)', 'folder': 'berry-vector-theory-pt', 'glossary': 'glossary-pt-BR.csv'},
-            {'lang': 'pt-PT', 'name': 'Português (Portugal)', 'folder': 'berry-vector-theory-pt', 'glossary': 'glossary-pt-PT.csv'},
         ],
     },
 }
@@ -106,8 +108,8 @@ def align(article, text):
     E[0] = [E[0][0], {'text': abstract, 'page': '1', 'kind': 'abstract'},
             {'text': keywords, 'page': '1', 'kind': 'keywords'}] + E[0][1:]
     folder = PRIVATE / text['folder']
-    tr_files = sorted((folder / 'text' / 'translation').glob('0*.md'))
-    lit_files = sorted((folder / 'text' / 'literal').glob('0*.md'))
+    tr_files = sorted((folder / text.get('tr_dir', 'text/translation')).glob('0*.md'))
+    lit_files = sorted((folder / text.get('lit_dir', 'text/literal')).glob('0*.md'))
     tr_blocks, tr_notes = parse(tr_files)
     lit_blocks, _ = parse(lit_files)
     T, L = sections(body(tr_blocks)), sections(body(lit_blocks))

@@ -1,10 +1,10 @@
 source,reading,target,competitors,scope,decided,notes,match
-AI,,KI,AI,whole text,2026-12-25,David's decision; AI only in names and titles,word
-computation,,komputasjon,beregning;databehandling,whole text,2026-12-25,"David's decision, following Norwegian theory usage; beregne and beregnbar for calculate and calculable; computing as databehandling",part
+AI,,KI,AI,whole text,2026-12-25,author's decision; AI only in names and titles,word
+computation,,komputasjon,beregning;databehandling,whole text,2026-12-25,"author's decision, following Norwegian theory usage; beregne and beregnbar for calculate and calculable; computing as databehandling",part
 vector computation,,vektorkomputasjon,vektorberegning,whole text,,proposed,prefix
 vector turn,,vektorvending,vektorvendepunkt,whole text,,"proposed; as den språklige vendingen; also for ""vectorial turn""",prefix
 vector space,,vektorrom,vektorplass,whole text,,proposed; snl/uio usage,prefix
-manifold,,mangfoldighet,mangfoldet;manifoldet,whole text,2026-12-25,David's decision; English in brackets at first use; https://snl.no/mangfoldighet_-_matematikk incl. the manifold hypothesis,part
+manifold,,mangfoldighet,mangfoldet;manifoldet,whole text,2026-12-25,author's decision; English in brackets at first use; https://snl.no/mangfoldighet_-_matematikk incl. the manifold hypothesis,part
 meaning (as such),,mening,betydning,whole text,,proposed; mening for the concept,prefix
 meaning (of a word),,betydning,mening,whole text,,proposed; betydning for what a word means,prefix
 weights,,vekter,,whole text,,proposed,prefix
@@ -12,7 +12,7 @@ token (LLM),,token,symbol,whole text,,proposed; kept as in Norwegian usage https
 token (symbolic AI),,tegn,token,introduction,,proposed,word
 opacity,,ugjennomsiktighet,opasitet,whole text,,proposed,prefix
 smooth (space),,glatt,jevn,whole text,,proposed; glatte og stripete rom in Rossholt 2018,part
-striated (space),,furet,stripet,whole text,2026-12-25,by David's rule (Norwegian theory usage); furet rom in Berge 2009 and Agora 2000; stripete rom in Rossholt 2018,prefix
+striated (space),,furet,stripet,whole text,2026-12-25,by the author's rule (Norwegian theory usage); furet rom in Berge 2009 and Agora 2000; stripete rom in Rossholt 2018,prefix
 real subsumption,,subsumsjon,underordning;subsumpsjon,whole text,,proposed; reell subsumsjon in Negt and Kluge 1974; Kapitalen 1995-2015 has reelle underordning under kapitalen; given in a translator's note (o2),prefix
 cognitive anaesthesia,,kognitiv anestesi,kognitiv bedøvelse,whole text,,proposed; keeps Buck-Morss's aesthetics/anaesthetics,prefix
 tacit dimension,,tause dimensjon,,whole text,,proposed; Polanyi,prefix
@@ -32,4 +32,4 @@ processing pipeline,,databehandlingskjede,behandlingskjede,introduction,2026-12-
 training run; training round,,treningsrunde,treningskjøring,section 3,2026-12-25,review: treningskjøring is driving practice,prefix
 determinate,,entydig bestemt,bestemt,whole text,2026-12-25,review: bestemt alone reads as certain,prefix
 Indeed,,da også; ja,faktisk;jo;riktignok,whole text,2026-12-25,"review: faktisk is actually, riktignok admittedly",word
-alignment,AI alignment,samsvar,innretting;alignment;KI-tilpasning,S4.1,2026-12-25,"David: alignment as in AI alignment research; samsvar after samsvarsproblemet in the Norwegian Nexus (Harari); English in brackets",word
+alignment,AI alignment,samsvar,innretting;alignment;KI-tilpasning,S4.1,2026-12-25,"author: alignment as in AI alignment research; samsvar after samsvarsproblemet in the Norwegian Nexus (Harari); English in brackets",word

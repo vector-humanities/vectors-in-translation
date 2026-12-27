@@ -1,0 +1,61 @@
+source,word,target,evidence,competitors,match
+computation,tölvun,tölvun,in corpus (Þorbjörn Broddason 2005; Turing),,prefix
+vector,vigur,vigur,ÍSF,vektor,prefix
+vector space,vigurrúm,vigurrúm,ÍSF,,prefix
+vector field,vigursvið,vigursvið,ÍSF,,prefix
+vector turn,vigurhvörf,vigurhvörf,coinage,viðsnúningur,prefix
+vector computation,vigurtölvun,vigurtölvun,coinage,,prefix
+manifold,víðátta,víðátt,ÍSF,,prefix
+discrete,aðgreindur,aðgreind,chosen: the mathematical strjáll reads as sparse,,prefix
+discretisation,strjálun,strjálun,ÍSF,,prefix
+continuous,samfelldur,samfelld,ÍSF,,prefix
+latent continuum,dulin samfella,dulda samfell,"samfella ÍSF, dulinn ours",,prefix
+smooth,sléttur,slétt,chosen over samfellt (Ritið 2014),,prefix
+striated,rákaður,rákað,Ritið 2014,,prefix
+embedding,greyping,greyping,ÍSF; language technology,,prefix
+cosine similarity,kósínusskyldleiki,kósínusskyldleik,coinage: líkindi also means probability,,prefix
+probability distribution,líkindadreifing,líkindadreif,ÍSF,,prefix
+diffusion model,sveimlíkan,sveimlík,sveim- ÍSF,,prefix
+diffusionisation,sveimvæðing,sveimvæðing,coinage,,prefix
+token,tóki,tók,language technology,,prefix
+tokenisation,tókun,tókun,coinage: tilreiðing in language technology,tilreiðing,prefix
+tokenisation horizon,sjónbaugur tókunar,sjónbaug,coinage,,prefix
+prompt,kvaðning,kvaðning,Ský 2025; Tölvumál,,prefix
+weight,vægisstuðull,vægis,ÍSF,,prefix
+parameter,stiki,stik,language technology,,prefix
+topology,grannfræði,grannfræði,ÍSF; Ritið 2014,,prefix
+neighbourhood,grennd,grennd,ÍSF,,prefix
+trajectory,ferill,feril,ÍSF,,prefix
+perturbation,truflun,truflun,ÍSF,,prefix
+sub-symbolic,undirtáknrænn,undirtáknræn,coinage,,prefix
+symbolic,táknrænn,táknræn,general,,prefix
+mechanistic interpretability,túlkun gangverks,túlkun gangverks,coinage,,prefix
+hallucination,ofskynjanir,ofskynjan,OpenAI,,prefix
+dark matter,hulduefni,hulduefni,established,,prefix
+inscription,uppritun,uppritun,after uppritunarkerfi (Hjartarson 2021),áletrun,prefix
+grammatisation,grammatísering,grammatísering,loan,,prefix
+enclosure,afgirðing,afgirðing,Hermann Óskarsson 2005,,prefix
+capture,föngun,föngun,general,,prefix
+subsumption,undirskipun,undirskipun,coinage in this sense,,prefix
+real subsumption,raunveruleg undirskipun,raunveruleg undirskipun,coinage,,prefix
+formal subsumption,formleg undirskipun,formleg undirskipun,coinage,,prefix
+vector subsumption,vigurundirskipun,vigurundirskipun,coinage,,prefix
+mode of production,framleiðsluháttur,framleiðsluhátt,Ritið,,prefix
+reification,hlutgerving,hlutgerving,established,,prefix
+vectoral power,vigurvald,vigurvald,coinage,,prefix
+vectoralist class,stétt vigurvaldhafa,stétt vigurvaldhafa,coinage,,prefix
+Vectorocene,viguröld,viguröld,"coinage, after mannöld",,prefix
+friction,núningur,núning,general,,prefix
+cognitive anaesthesia,hugræn deyfing,hugræn deyfing,coinage,,prefix
+shock (Benjamin),lost,lost,Fagurfræði og miðlun (Benjamin 2002),áfall,prefix
+tacit dimension,þögul vídd,þögl,þögul þekking established,,prefix
+proletarianisation,öreigavæðing,öreigavæðing,coinage,,prefix
+epistemic decay,þekkingarleg hnignun,þekkingarleg hnignun,coinage,,prefix
+AI alignment,samræming,samræming,OpenAI,samstilling,prefix
+semblance,sýnd,sýnd,general,,word
+governmental rationality,stjórnvaldsrökvísi,stjórnvaldsrökvísi,coinage,,prefix
+artificial intelligence,gervigreind,gervigreind,established,,prefix
+generative AI,spunagreind,spunagreind,LHÍ 2026,,prefix
+large language model,risamállíkan,risamállík,established,,prefix
+critical theory,gagnrýnin kenning,gagnrýnin kenning,established,,prefix
+political economy,pólitísk hagfræði,pólitísk hagfræði,Benjamin 2002 (Marx),stjórnmálahagfræði,prefix
