@@ -63,3 +63,5 @@
 [^t10]: N. do T.: A frase está em *Passagens*, N 2a, 3, trad. Irene Aron (Belo Horizonte: Editora UFMG; São Paulo: Imprensa Oficial, 2006, p. 504), aqui na redação dessa edição, tal como citada na literatura acadêmica. No artigo em inglês, “what has been comes together in a flash with the now to form a constellation”.
 
 [^t11]: N. do T.: No artigo em inglês, “to be still and know”, do Salmo 46: “Aquietai-vos e sabei que eu sou Deus”, na tradução de Almeida.
+
+[^t12]: N. do T.: Segundo o artigo em inglês, a abertura do *Prelúdio* faz o acorde passar pelas três posições. A tradução segue uma correção do autor feita após a publicação. Na partitura, os quatro primeiros compassos trazem dó maior no estado fundamental, ré menor com sétima na terceira inversão, sol com sétima na primeira inversão e dó maior no estado fundamental.

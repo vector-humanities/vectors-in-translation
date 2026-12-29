@@ -52,6 +52,8 @@
 
 [^tb2]: Aths. þýð.: Á ensku er sama orðið, „inversion“, haft um hugtakið, um hljóm og um laglínu. Íslenskir tónlistarmenn kalla umsnúning hljóms hljómhvörf og segja að laglína sé spegluð.
 
+[^tb4]: Aths. þýð.: Í ensku greininni segir að í byrjun prelúdíunnar fari hljómurinn í gegnum allar stöðurnar þrjár. Hér er þýtt eftir leiðréttingu höfundar. Í nótunum eru hljómar fyrstu fjögurra taktanna C-dúr í grunnstöðu, sjöundarhljómurinn Dm7 í þriðju hljómhvörfum, sjöundarhljómurinn G7 í fyrstu hljómhvörfum og C-dúr í grunnstöðu.
+
 [^tb3]: Aths. þýð.: Tilvitnunin hljóðar svo í ensku greininni: „everything that once seemed definitively and unquestionably real now seems slightly fake; everything that once seemed slightly fake now has the power and presence of the real“. Þýtt fyrir þessa útgáfu.
 
 [^tc1]: Aths. þýð.: Tilvitnunin hljóðar svo í ensku greininni: „working for the greater good of enlightenment and progress“. Þýtt fyrir þessa útgáfu.

@@ -63,3 +63,5 @@
 [^t10]: N. do T.: A frase está em *Das Passagen-Werk*, N 2a, 3 (*As Passagens de Paris*, na edição portuguesa). No artigo em inglês, “what has been comes together in a flash with the now to form a constellation”. Tradução nossa.
 
 [^t11]: N. do T.: No artigo em inglês, “to be still and know”, do Salmo 46. Tradução nossa.
+
+[^t12]: N. do T.: Segundo o artigo em inglês, a abertura do *Prelúdio* faz o acorde passar pelas três posições. A tradução segue uma correção do autor feita após a publicação. Na partitura, os primeiros quatro compassos têm Dó maior no estado fundamental, Ré menor com sétima na terceira inversão, Sol com sétima na primeira inversão e Dó maior no estado fundamental.
