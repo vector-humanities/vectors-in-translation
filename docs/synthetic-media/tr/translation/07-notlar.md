@@ -50,6 +50,8 @@
 
 [^t5]: Ç.N. İngilizcede kavram, akor ve ezgi için tek sözcük vardır: *inversion*. Türk müzik dilinde bir akorun ya da ezginin *inversion*'ı çevrimdir. Bu metinde “inversiyon” teknik anlam ve genel olarak müzikal inversiyon için, “İnversiyon” ise kavram için kullanılır.
 
+[^t22]: Ç.N. Yayımlanmış İngilizce metinde, prelüdün açılışında akorun sırayla üç konumdan da geçtiği söylenir. Çeviri, yazarın düzeltmesini izler. Prelüdün notasında ilk dört ölçünün akorları sırasıyla temel durumda do majör, üçüncü çevrimde re minör yedili, birinci çevrimde sol dominant yedili ve temel durumda do majördür.
+
 [^t6]: Ç.N. Alıntının makaledeki İngilizcesi: “everything that once seemed definitively and unquestionably real now seems slightly fake; everything that once seemed slightly fake now has the power and presence of the real”. Türkçesi bu basım için çevrilmiştir.
 
 [^t7]: Ç.N. Alıntının İngilizcesi: “relation of relationlessness”. Türkçesi bu basım için çevrilmiştir.
